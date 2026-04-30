@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="DAHUKA AutoTest Suite" verbose="1" preserve-order="true">
+
+    <!-- ==================== LOGIN ==================== -->
+    <test name="TC01_LoginSuccess" preserve-order="true">
+        <classes><class name="testcases.LoginTest"><methods><include name="TC01_LoginSuccess"/></methods></class></classes>
+    </test>
+    <test name="TC02_LoginWithEmptyPhone" preserve-order="true">
+        <classes><class name="testcases.LoginTest"><methods><include name="TC02_LoginWithEmptyPhone"/></methods></class></classes>
+    </test>
+    <test name="TC03_LoginWithEmptyPassword" preserve-order="true">
+        <classes><class name="testcases.LoginTest"><methods><include name="TC03_LoginWithEmptyPassword"/></methods></class></classes>
+    </test>
+    <test name="TC04_LoginWithWrongPassword" preserve-order="true">
+        <classes><class name="testcases.LoginTest"><methods><include name="TC04_LoginWithWrongPassword"/></methods></class></classes>
+    </test>
+    <test name="TC05_LoginWithNonExistentAccount" preserve-order="true">
+        <classes><class name="testcases.LoginTest"><methods><include name="TC05_LoginWithNonExistentAccount"/></methods></class></classes>
+    </test>
+
+    <!-- ==================== REGISTER ==================== -->
+    <test name="TC06_RegisterSuccess" preserve-order="true">
+        <classes><class name="testcases.RegisterTest"><methods><include name="TC06_RegisterSuccess"/></methods></class></classes>
+    </test>
+    <test name="TC07_RegisterWithExistingPhone" preserve-order="true">
+        <classes><class name="testcases.RegisterTest"><methods><include name="TC07_RegisterWithExistingPhone"/></methods></class></classes>
+    </test>
+    <test name="TC08_RegisterWithPasswordMismatch" preserve-order="true">
+        <classes><class name="testcases.RegisterTest"><methods><include name="TC08_RegisterWithPasswordMismatch"/></methods></class></classes>
+    </test>
+    <test name="TC09_RegisterWithEmptyRequiredFields" preserve-order="true">
+        <classes><class name="testcases.RegisterTest"><methods><include name="TC09_RegisterWithEmptyRequiredFields"/></methods></class></classes>
+    </test>
+    <test name="TC10_RegisterWithInvalidPhone" preserve-order="true">
+        <classes><class name="testcases.RegisterTest"><methods><include name="TC10_RegisterWithInvalidPhone"/></methods></class></classes>
+    </test>
+
+    <!-- ==================== CATALOG ==================== -->
+    <test name="TC11_CatalogLoadsWithProducts" preserve-order="true">
+        <classes><class name="testcases.CatalogTest"><methods><include name="TC11_CatalogLoadsWithProducts"/></methods></class></classes>
+    </test>
+    <test name="TC12_ViewProductDetail" preserve-order="true">
+        <classes><class name="testcases.CatalogTest"><methods><include name="TC12_ViewProductDetail"/></methods></class></classes>
+    </test>
+    <test name="TC13_AddToCompareShowsBar" preserve-order="true">
+        <classes><class name="testcases.CatalogTest"><methods><include name="TC13_AddToCompareShowsBar"/></methods></class></classes>
+    </test>
+    <test name="TC14_CatalogPageTitle" preserve-order="true">
+        <classes><class name="testcases.CatalogTest"><methods><include name="TC14_CatalogPageTitle"/></methods></class></classes>
+    </test>
+
+    <!-- ==================== WARRANTY ==================== -->
+    <test name="TC15_WarrantyLookupPageLoads" preserve-order="true">
+        <classes><class name="testcases.WarrantyTest"><methods><include name="TC15_WarrantyLookupPageLoads"/></methods></class></classes>
+    </test>
+    <test name="TC16_SearchWithValidSerial" preserve-order="true">
+        <classes><class name="testcases.WarrantyTest"><methods><include name="TC16_SearchWithValidSerial"/></methods></class></classes>
+    </test>
+    <test name="TC17_SearchWithNonExistentSerial" preserve-order="true">
+        <classes><class name="testcases.WarrantyTest"><methods><include name="TC17_SearchWithNonExistentSerial"/></methods></class></classes>
+    </test>
+    <test name="TC18_SearchWithEmptyInput" preserve-order="true">
+        <classes><class name="testcases.WarrantyTest"><methods><include name="TC18_SearchWithEmptyInput"/></methods></class></classes>
+    </test>
+
+    <!-- ==================== CART ==================== -->
+    <test name="TC19_CartRedirectsToLoginWhenNotLoggedIn" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="TC19_CartRedirectsToLoginWhenNotLoggedIn"/></methods></class></classes>
+    </test>
+    <test name="TC20_CartAccessibleAfterLogin" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="TC20_CartAccessibleAfterLogin"/></methods></class></classes>
+    </test>
+    <test name="TC21_EmptyCartShowsMessage" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="TC21_EmptyCartShowsMessage"/></methods></class></classes>
+    </test>
+    <test name="TC22_IncreaseCartItemQuantity" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="TC22_IncreaseCartItemQuantity"/></methods></class></classes>
+    </test>
+    <test name="TC23_ProceedToCheckout" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="TC23_ProceedToCheckout"/></methods></class></classes>
+    </test>
+
+    <!-- ==================== PROFILE ==================== -->
+    <test name="TC24_ProfilePageLoadsAfterLogin" preserve-order="true">
+        <classes><class name="testcases.ProfileTest"><methods><include name="TC24_ProfilePageLoadsAfterLogin"/></methods></class></classes>
+    </test>
+    <test name="TC25_UpdateNameSuccess" preserve-order="true">
+        <classes><class name="testcases.ProfileTest"><methods><include name="TC25_UpdateNameSuccess"/></methods></class></classes>
+    </test>
+    <test name="TC26_NavigateToChangePassword" preserve-order="true">
+        <classes><class name="testcases.ProfileTest"><methods><include name="TC26_NavigateToChangePassword"/></methods></class></classes>
+    </test>
+    <test name="TC27_ChangePasswordWithWrongOldPassword" preserve-order="true">
+        <classes><class name="testcases.ProfileTest"><methods><include name="TC27_ChangePasswordWithWrongOldPassword"/></methods></class></classes>
+    </test>
+    <test name="TC28_ChangePasswordWithConfirmMismatch" preserve-order="true">
+        <classes><class name="testcases.ProfileTest"><methods><include name="TC28_ChangePasswordWithConfirmMismatch"/></methods></class></classes>
+    </test>
+
+    <!-- ==================== ADDRESS ==================== -->
+    <test name="TC29_AddressListLoadsAfterLogin" preserve-order="true">
+        <classes><class name="testcases.AddressTest"><methods><include name="TC29_AddressListLoadsAfterLogin"/></methods></class></classes>
+    </test>
+    <test name="TC30_OpenAddAddressForm" preserve-order="true">
+        <classes><class name="testcases.AddressTest"><methods><include name="TC30_OpenAddAddressForm"/></methods></class></classes>
+    </test>
+    <test name="TC31_AddAddressWithEmptyFields" preserve-order="true">
+        <classes><class name="testcases.AddressTest"><methods><include name="TC31_AddAddressWithEmptyFields"/></methods></class></classes>
+    </test>
+    <test name="TC32_EditFirstAddress" preserve-order="true">
+        <classes><class name="testcases.AddressTest"><methods><include name="TC32_EditFirstAddress"/></methods></class></classes>
+    </test>
+    <test name="TC33_DeleteFirstAddress" preserve-order="true">
+        <classes><class name="testcases.AddressTest"><methods><include name="TC33_DeleteFirstAddress"/></methods></class></classes>
+    </test>
+
+    <!-- ==================== ORDER ==================== -->
+    <test name="TC34_OrderListLoadsAfterLogin" preserve-order="true">
+        <classes><class name="testcases.OrderTest"><methods><include name="TC34_OrderListLoadsAfterLogin"/></methods></class></classes>
+    </test>
+    <test name="TC35_ViewOrderDetail" preserve-order="true">
+        <classes><class name="testcases.OrderTest"><methods><include name="TC35_ViewOrderDetail"/></methods></class></classes>
+    </test>
+    <test name="TC36_OpenCancelOrderPage" preserve-order="true">
+        <classes><class name="testcases.OrderTest"><methods><include name="TC36_OpenCancelOrderPage"/></methods></class></classes>
+    </test>
+    <test name="TC37_CancelOrderWithReason" preserve-order="true">
+        <classes><class name="testcases.OrderTest"><methods><include name="TC37_CancelOrderWithReason"/></methods></class></classes>
+    </test>
+
+</suite>
