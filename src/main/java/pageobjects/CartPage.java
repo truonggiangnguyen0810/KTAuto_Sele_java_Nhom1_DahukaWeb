@@ -43,7 +43,7 @@ public class CartPage extends GeneralPage {
 
     /** Mở trang giỏ hàng trực tiếp. */
     public void open() {
-        DriverManager.getDriver().get(Constant.SHOP_URL + "/cart/");
+        DriverManager.getDriver().get(Constant.SHOP_URL + "cart/");
     }
 
     // ----------------------------------------------------------------
@@ -115,5 +115,88 @@ public class CartPage extends GeneralPage {
 
     public String getCurrentUrl() {
         return DriverManager.getDriver().getCurrentUrl();
+    }
+
+    /** Lay ten SP dau tien trong gio hang. */
+    public String getFirstItemName() {
+        try {
+            List<WebElement> items = DriverManager.getDriver().findElements(rowCartItems);
+            if (!items.isEmpty()) {
+                return items.get(0).findElement(By.cssSelector("h3")).getText().trim();
+            }
+        } catch (Exception e) {
+        }
+        return "";
+    }
+
+    /** Lay so luong (qty-input) cua SP dau tien trong gio hang. */
+    public int getFirstItemQuantity() {
+        try {
+            List<WebElement> items = DriverManager.getDriver().findElements(rowCartItems);
+            if (!items.isEmpty()) {
+                String val = items.get(0).findElement(By.cssSelector(".qty-input")).getAttribute("value");
+                return Integer.parseInt(val.trim());
+            }
+        } catch (Exception e) {
+        }
+        return 0;
+    }
+
+    /** Lay URL chi tiet SP cua SP dau tien trong gio hang (link trong item-info > a). */
+    public String getFirstItemProductUrl() {
+        try {
+            List<WebElement> items = DriverManager.getDriver().findElements(rowCartItems);
+            if (!items.isEmpty()) {
+                return items.get(0).findElement(By.cssSelector(".item-info a")).getAttribute("href");
+            }
+        } catch (Exception e) {
+        }
+        return "";
+    }
+
+    /** Tim so luong SP trong gio hang theo ten (khong theo vi tri). Tra ve 0 neu khong tim thay. */
+    public int getItemQuantityByName(String productName) {
+        try {
+            List<WebElement> items = DriverManager.getDriver().findElements(rowCartItems);
+            for (WebElement item : items) {
+                String name = item.findElement(By.cssSelector("h3")).getText().trim();
+                if (name.equalsIgnoreCase(productName.trim())) {
+                    String val = item.findElement(By.cssSelector(".qty-input")).getAttribute("value");
+                    return Integer.parseInt(val.trim());
+                }
+            }
+        } catch (Exception e) {
+        }
+        return 0;
+    }
+
+    /** Kiem tra gio hang co chua SP theo ten hay khong. */
+    public boolean hasItemByName(String productName) {
+        try {
+            List<WebElement> items = DriverManager.getDriver().findElements(rowCartItems);
+            for (WebElement item : items) {
+                String name = item.findElement(By.cssSelector("h3")).getText().trim();
+                if (name.equalsIgnoreCase(productName.trim())) {
+                    return true;
+                }
+            }
+        } catch (Exception e) {
+        }
+        return false;
+    }
+
+    /** Kiem tra SP theo ten co duoc checked (selected) hay khong. */
+    public boolean isItemCheckedByName(String productName) {
+        try {
+            List<WebElement> items = DriverManager.getDriver().findElements(rowCartItems);
+            for (WebElement item : items) {
+                String name = item.findElement(By.cssSelector("h3")).getText().trim();
+                if (name.equalsIgnoreCase(productName.trim())) {
+                    return item.findElement(By.cssSelector(".item-checkbox")).isSelected();
+                }
+            }
+        } catch (Exception e) {
+        }
+        return false;
     }
 }
