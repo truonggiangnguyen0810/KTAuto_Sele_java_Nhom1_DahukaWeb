@@ -52,8 +52,9 @@ public class ProductDetailPage extends GeneralPage {
     }
 
     /** Click nút "THÊM GIỎ HÀNG". */
-    public void clickAddToCart() {
+    public CartPage clickAddToCart() {
         DriverManager.getDriver().findElement(btnAddToCart).click();
+        return new CartPage();
     }
 
     /** Click tab theo tên (Thông số / Tính năng / Mô tả chi tiết). */

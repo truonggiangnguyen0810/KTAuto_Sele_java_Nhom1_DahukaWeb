@@ -58,13 +58,16 @@ public class BaseTest {
 
         new File(REPORT_DIR).mkdirs();
 
-        // Xóa toàn bộ ảnh cũ trước mỗi lần chạy
-        File screenshotFolder = new File(SCREENSHOT_DIR);
-        if (screenshotFolder.exists()) {
-            try { FileUtils.cleanDirectory(screenshotFolder); }
-            catch (IOException e) { System.err.println("Cannot clean screenshots/: " + e.getMessage()); }
-        }
-        screenshotFolder.mkdirs();
+        // COMMENT: Giu lai screenshots cu de khong mat anh cua test da pass
+        // File screenshotFolder = new File(SCREENSHOT_DIR);
+        // if (screenshotFolder.exists()) {
+        //     try { FileUtils.cleanDirectory(screenshotFolder); }
+        //     catch (IOException e) { System.err.println("Cannot clean screenshots/: " + e.getMessage()); }
+        // }
+        // screenshotFolder.mkdirs();
+        
+        // Tao folder screenshots neu chua co
+        new File(SCREENSHOT_DIR).mkdirs();
 
         ExtentSparkReporter spark = new ExtentSparkReporter(reportPath);
         spark.config().setTheme(Theme.STANDARD);
