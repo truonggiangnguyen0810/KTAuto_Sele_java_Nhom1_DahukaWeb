@@ -58,13 +58,9 @@ public class BaseTest {
 
         new File(REPORT_DIR).mkdirs();
 
-        // Xóa toàn bộ ảnh cũ trước mỗi lần chạy
-        File screenshotFolder = new File(SCREENSHOT_DIR);
-        if (screenshotFolder.exists()) {
-            try { FileUtils.cleanDirectory(screenshotFolder); }
-            catch (IOException e) { System.err.println("Cannot clean screenshots/: " + e.getMessage()); }
-        }
-        screenshotFolder.mkdirs();
+        // Giữ nguyên ảnh cũ — chỉ đảm bảo thư mục tồn tại.
+        // Mỗi lần chạy tạo report HTML mới theo timestamp nên evidence cũ không bị ghi đè.
+        new File(SCREENSHOT_DIR).mkdirs();
 
         ExtentSparkReporter spark = new ExtentSparkReporter(reportPath);
         spark.config().setTheme(Theme.STANDARD);

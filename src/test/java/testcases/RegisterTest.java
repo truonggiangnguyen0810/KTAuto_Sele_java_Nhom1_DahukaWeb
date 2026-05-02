@@ -22,7 +22,8 @@ public class RegisterTest extends BaseTest {
     private RegisterPage openRegisterPage() {
         HomePage homePage = new HomePage();
         homePage.open();
-        return homePage.gotoRegisterPage();
+        // Link "Đăng ký" chỉ có trên trang login → phải vào login trước
+        return homePage.gotoLoginPage().gotoRegisterPage();
     }
 
     // ----------------------------------------------------------------

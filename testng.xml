@@ -36,6 +36,23 @@
         <classes><class name="testcases.RegisterTest"><methods><include name="TC10_RegisterWithInvalidPhone"/></methods></class></classes>
     </test>
 
+    <!-- ==================== FORGOT PASSWORD ==================== -->
+    <test name="TC10_ForgotPasswordSuccess" preserve-order="true">
+        <classes><class name="testcases.ForgotPasswordTest"><methods><include name="TC10_ForgotPasswordSuccess"/></methods></class></classes>
+    </test>
+    <test name="TC_AUTH016_PhoneNotFound" preserve-order="true">
+        <classes><class name="testcases.ForgotPasswordTest"><methods><include name="TC_AUTH016_PhoneNotFound"/></methods></class></classes>
+    </test>
+    <test name="TC11_EmptyOrInvalidPhone" preserve-order="true">
+        <classes><class name="testcases.ForgotPasswordTest"><methods><include name="TC11_EmptyOrInvalidPhone"/></methods></class></classes>
+    </test>
+    <test name="TC11_InvalidPhoneFormat" preserve-order="true">
+        <classes><class name="testcases.ForgotPasswordTest"><methods><include name="TC11_InvalidPhoneFormat"/></methods></class></classes>
+    </test>
+    <test name="TC12_ResetPasswordSuccess" preserve-order="true">
+        <classes><class name="testcases.ForgotPasswordTest"><methods><include name="TC12_ResetPasswordSuccess"/></methods></class></classes>
+    </test>
+
     <!-- ==================== CATALOG ==================== -->
     <test name="TC11_CatalogLoadsWithProducts" preserve-order="true">
         <classes><class name="testcases.CatalogTest"><methods><include name="TC11_CatalogLoadsWithProducts"/></methods></class></classes>
