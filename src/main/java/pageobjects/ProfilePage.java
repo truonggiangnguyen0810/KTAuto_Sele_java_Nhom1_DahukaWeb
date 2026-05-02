@@ -40,7 +40,7 @@ public class ProfilePage extends GeneralPage {
 
     /** Mở trang profile trực tiếp. */
     public void open() {
-        DriverManager.getDriver().get(Constant.SHOP_URL + "/account/profile/");
+        DriverManager.getDriver().get(Constant.SHOP_URL + "account/profile/");
     }
 
     // ----------------------------------------------------------------

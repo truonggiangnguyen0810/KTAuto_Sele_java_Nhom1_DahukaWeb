@@ -16,6 +16,19 @@ import pageobjects.ProductDetailPage;
 
 import java.util.List;
 
+
+/**
+ * CartTest — kiểm thử trang giỏ hàng.
+ *
+ * TC19: Truy cập giỏ hàng khi chưa đăng nhập → redirect về login
+ * TC20: Truy cập giỏ hàng sau khi đăng nhập → hiển thị trang cart
+ * TC21: Giỏ hàng trống hiển thị thông báo phù hợp
+ * TC22: Tăng số lượng sản phẩm trong giỏ
+ * TC23: Click "Tiến hành thanh toán" → chuyển sang màn hình order
+ */
+
+
+
 public class CartTest extends BaseTest {
 
     // ================================================================
@@ -1293,3 +1306,4 @@ public class CartTest extends BaseTest {
     }
 
 }
+

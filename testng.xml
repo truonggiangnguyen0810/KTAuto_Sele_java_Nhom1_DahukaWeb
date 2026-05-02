@@ -50,6 +50,38 @@
         <classes><class name="testcases.CatalogTest"><methods><include name="TC14_CatalogPageTitle"/></methods></class></classes>
     </test>
 
+    <!-- ==================== CATALOG PRODUCT (A2) ==================== -->
+    <test name="F0001_TrangCatalogHienThiDanhSachSanPham" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="F0001_TrangCatalogHienThiDanhSachSanPham"/></methods></class></classes>
+    </test>
+    <test name="F0002_LocSanPhamTheoSoLoiloc3LoiVa9Loi" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="F0002_LocSanPhamTheoSoLoiloc3LoiVa9Loi"/></methods></class></classes>
+    </test>
+    <test name="F0003_LocSanPhamTheoKhoangGia4Den6TrieuVa6Den8Trieu" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="F0003_LocSanPhamTheoKhoangGia4Den6TrieuVa6Den8Trieu"/></methods></class></classes>
+    </test>
+    <test name="F0004_KetHopLocLoiLocVaGiaCungLuc" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="F0004_KetHopLocLoiLocVaGiaCungLuc"/></methods></class></classes>
+    </test>
+    <test name="F0005_SapXepSanPhamMoiNhat" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="F0005_SapXepSanPhamMoiNhat"/></methods></class></classes>
+    </test>
+    <test name="F0006_SapXepSanPhamCuNhat" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="F0006_SapXepSanPhamCuNhat"/></methods></class></classes>
+    </test>
+    <test name="F0007_ClickTimHieuThemChuyenSangChiTiet" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="F0007_ClickTimHieuThemChuyenSangChiTiet"/></methods></class></classes>
+    </test>
+    <test name="F0008_PhanTrangDanhSachSanPham" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="F0008_PhanTrangDanhSachSanPham"/></methods></class></classes>
+    </test>
+    <test name="F0009_LocKhongCoKetQua" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="F0009_LocKhongCoKetQua"/></methods></class></classes>
+    </test>
+    <test name="F0010_URLCatalogDungDinhDang" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="F0010_URLCatalogDungDinhDang"/></methods></class></classes>
+    </test>
+
     <!-- ==================== WARRANTY ==================== -->
     <test name="TC15_WarrantyLookupPageLoads" preserve-order="true">
         <classes><class name="testcases.WarrantyTest"><methods><include name="TC15_WarrantyLookupPageLoads"/></methods></class></classes>
@@ -206,6 +238,23 @@
     </test>
     <test name="TC33_DeleteFirstAddress" preserve-order="true">
         <classes><class name="testcases.AddressTest"><methods><include name="TC33_DeleteFirstAddress"/></methods></class></classes>
+    </test>
+
+    <!-- ==================== COMPARISON ==================== -->
+    <test name="I001_DieuHuongDenTrangSoSanhSanPham" preserve-order="true">
+        <classes><class name="testcases.ComparisonTest"><methods><include name="I001_DieuHuongDenTrangSoSanhSanPham"/></methods></class></classes>
+    </test>
+    <test name="I003_NutThayDoiMoModalVaThayTheSanPham" preserve-order="true">
+        <classes><class name="testcases.ComparisonTest"><methods><include name="I003_NutThayDoiMoModalVaThayTheSanPham"/></methods></class></classes>
+    </test>
+    <test name="I004_NutThemSanPhamMoModalVaThemVaoSoSanh" preserve-order="true">
+        <classes><class name="testcases.ComparisonTest"><methods><include name="I004_NutThemSanPhamMoModalVaThemVaoSoSanh"/></methods></class></classes>
+    </test>
+    <test name="I005_BangSoSanhDayDu7ThongSoKyThuat" preserve-order="true">
+        <classes><class name="testcases.ComparisonTest"><methods><include name="I005_BangSoSanhDayDu7ThongSoKyThuat"/></methods></class></classes>
+    </test>
+    <test name="I006_XoaSanPhamKhoiBangSoSanhBangNutX" preserve-order="true">
+        <classes><class name="testcases.ComparisonTest"><methods><include name="I006_XoaSanPhamKhoiBangSoSanhBangNutX"/></methods></class></classes>
     </test>
 
     <!-- ==================== ORDER ==================== -->

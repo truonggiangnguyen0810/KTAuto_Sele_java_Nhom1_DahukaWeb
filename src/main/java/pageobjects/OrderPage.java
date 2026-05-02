@@ -62,7 +62,7 @@ public class OrderPage extends GeneralPage {
 
     /** Mở trang danh sách đơn hàng. */
     public void open() {
-        DriverManager.getDriver().get(Constant.SHOP_URL + "/account/orders/");
+        DriverManager.getDriver().get(Constant.SHOP_URL + "account/orders/");
     }
 
     /** Đợi danh sách đơn hàng hoặc trạng thái trống hiển thị. */

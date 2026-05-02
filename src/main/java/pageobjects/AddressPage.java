@@ -68,7 +68,7 @@ public class AddressPage extends GeneralPage {
 
     /** Mở trang danh sách địa chỉ. */
     public void open() {
-        DriverManager.getDriver().get(Constant.SHOP_URL + "/account/addresses/");
+        DriverManager.getDriver().get(Constant.SHOP_URL + "account/addresses/");
     }
 
     // ----------------------------------------------------------------

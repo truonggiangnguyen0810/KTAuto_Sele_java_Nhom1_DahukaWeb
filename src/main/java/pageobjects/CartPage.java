@@ -59,7 +59,7 @@ public class CartPage extends GeneralPage {
 
     /** Mở trang giỏ hàng trực tiếp. */
     public void open() {
-        DriverManager.getDriver().get(Constant.SHOP_URL + "/cart/");
+        DriverManager.getDriver().get(Constant.SHOP_URL + "cart/");
     }
 
     /** Đợi giỏ hàng load xong. */
@@ -474,6 +474,7 @@ public class CartPage extends GeneralPage {
     public String getCurrentUrl() {
         return DriverManager.getDriver().getCurrentUrl();
     }
+
 
     // ----------------------------------------------------------------
     // Internal helpers
