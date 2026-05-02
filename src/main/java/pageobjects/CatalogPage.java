@@ -35,6 +35,7 @@ public class CatalogPage extends GeneralPage {
     private final By lblProductPrice  = By.cssSelector("article.catalog-card .catalog-price");
     private final By btnViewDetail    = By.cssSelector("article.catalog-card a.account-btn-dark");
     private final By btnCompare       = By.cssSelector("article.catalog-card button.compare-btn");
+    private final By btnAddToCart     = By.cssSelector("article.catalog-card button.account-btn-outline");
     private final By compareBar       = By.id("compareBar");
     private final By btnCompareGo     = By.id("btnCompareGo");
     private final By lblCompareCount  = By.id("compareCountLabel");
@@ -100,6 +101,40 @@ public class CatalogPage extends GeneralPage {
             sleep(300);
             js.executeScript("arguments[0].click();", btn);
             sleep(500);
+        }
+    }
+
+    /** Click icon giỏ hàng của sản phẩm đầu tiên để thêm vào giỏ. */
+    public void addFirstProductToCart() {
+        List<WebElement> products = DriverManager.getDriver().findElements(rowProducts);
+        if (!products.isEmpty()) {
+            WebElement firstProduct = products.get(0);
+            List<WebElement> cartButtons = firstProduct.findElements(btnAddToCart);
+            if (!cartButtons.isEmpty()) {
+                // Scroll to element truoc khi click
+                ((org.openqa.selenium.JavascriptExecutor) DriverManager.getDriver())
+                        .executeScript("arguments[0].scrollIntoView({block: 'center'});", cartButtons.get(0));
+                sleep(500);
+                
+                // Click bang JavaScript de chac chan
+                ((org.openqa.selenium.JavascriptExecutor) DriverManager.getDriver())
+                        .executeScript("arguments[0].click();", cartButtons.get(0));
+                
+                // Doi AJAX response
+                sleep(2000);
+            }
+        }
+    }
+
+    /** Click icon giỏ hàng của sản phẩm theo index (0-based). */
+    public void addProductToCart(int index) {
+        List<WebElement> products = DriverManager.getDriver().findElements(rowProducts);
+        if (index < products.size()) {
+            List<WebElement> cartButtons = products.get(index).findElements(btnAddToCart);
+            if (!cartButtons.isEmpty()) {
+                cartButtons.get(0).click();
+                sleep(1000);
+            }
         }
     }
 

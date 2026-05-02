@@ -2,7 +2,11 @@ package common;
 
 public class Constant {
 
-    public static final String SHOP_URL = "http://127.0.0.1:8000/";
+
+    public static final String SHOP_URL = "http://127.0.0.1:8000";
+
+    // Sản phẩm mẫu dùng để seed giỏ hàng / đơn hàng trong test tự động
+    public static final String SAMPLE_PRODUCT_ID = "SP001";
 
     // Tài khoản chính — dùng cho hầu hết các TC
     public static final String USERNAME = "0775595189";

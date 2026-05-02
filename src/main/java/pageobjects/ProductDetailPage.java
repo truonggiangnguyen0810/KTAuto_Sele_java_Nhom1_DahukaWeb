@@ -74,9 +74,12 @@ public class ProductDetailPage extends GeneralPage {
         return new CartPage();
     }
 
+
     /** Click nut "Them vao gio hang". */
     public void clickAddToCart() {
+
         DriverManager.getDriver().findElement(btnAddToCart).click();
+        return new CartPage();
     }
 
     /** Click tab theo ten (Thong so / Tinh nang / Mo ta chi tiet). */
