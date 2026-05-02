@@ -39,9 +39,9 @@ public class AddressPage extends GeneralPage {
     // ----------------------------------------------------------------
     // Locators — Danh sách địa chỉ
     // ----------------------------------------------------------------
-    private final By lnkAddNew       = By.cssSelector("a[href*='add_address'], a.address-add-card");
-    private final By rowAddresses    = By.cssSelector(".address-item");
-    private final By lblAddressName  = By.cssSelector(".address-name");
+    private final By lnkAddNew       = By.cssSelector("button.btn-add-new-address, a[href*='add_address'], a.address-add-card");
+    private final By rowAddresses    = By.cssSelector(".address-item, .address-selector-item");
+    private final By lblAddressName  = By.cssSelector(".address-name, .address-selector-name");
 
     // ----------------------------------------------------------------
     // Locators — Form thêm/sửa địa chỉ
@@ -245,6 +245,117 @@ public class AddressPage extends GeneralPage {
         }
     }
 
+    /** Kiểm tra có hiển thị thông tin địa chỉ đầy đủ không (họ tên, địa chỉ, số điện thoại). */
+    public boolean hasAddressInformation() {
+        try {
+            List<WebElement> addresses = DriverManager.getDriver().findElements(rowAddresses);
+            if (addresses.isEmpty()) {
+                return false;
+            }
+            // Kiểm tra địa chỉ đầu tiên có hiển thị thông tin không
+            WebElement firstAddress = addresses.get(0);
+            String addressText = firstAddress.getText();
+            // Địa chỉ phải có nội dung (họ tên, địa chỉ, số điện thoại)
+            return !addressText.trim().isEmpty() && addressText.length() > 10;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Kiểm tra có nút "Thêm địa chỉ" không. */
+    public boolean hasAddNewButton() {
+        try {
+            return DriverManager.getDriver().findElements(lnkAddNew).size() > 0;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Kiểm tra có nút "Chỉnh sửa" không. */
+    public boolean hasEditButton() {
+        try {
+            List<WebElement> addresses = DriverManager.getDriver().findElements(rowAddresses);
+            if (addresses.isEmpty()) {
+                return false;
+            }
+            // Kiểm tra địa chỉ đầu tiên có nút chỉnh sửa không
+            WebElement firstAddress = addresses.get(0);
+            List<WebElement> editButtons = firstAddress.findElements(By.cssSelector(".address-actions a:first-child, a[href*='edit']"));
+            return editButtons.size() > 0;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Kiểm tra có nhãn "Địa chỉ mặc định" không. */
+    public boolean hasDefaultAddressLabel() {
+        try {
+            // Tìm nhãn "Địa chỉ mặc định hiện tại" hoặc "default"
+            List<WebElement> defaultLabels = DriverManager.getDriver().findElements(
+                    By.cssSelector(".address-default, .default-badge, span:contains('mặc định'), span:contains('Mặc định')")
+            );
+            if (defaultLabels.size() > 0) {
+                return true;
+            }
+            // Kiểm tra trong text của các địa chỉ
+            List<WebElement> addresses = DriverManager.getDriver().findElements(rowAddresses);
+            for (WebElement address : addresses) {
+                String text = address.getText().toLowerCase();
+                if (text.contains("mặc định") || text.contains("default")) {
+                    return true;
+                }
+            }
+            return false;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Tích checkbox "Đặt địa chỉ mặc định". */
+    public void checkDefaultAddress() {
+        try {
+            WebElement checkbox = DriverManager.getDriver().findElement(chkDefault);
+            if (!checkbox.isSelected()) {
+                checkbox.click();
+            }
+        } catch (Exception e) {
+            System.out.println("Lỗi khi tích checkbox mặc định: " + e.getMessage());
+        }
+    }
+
+    /** Kiểm tra có địa chỉ với tên cụ thể không. */
+    public boolean hasAddressWithName(String name) {
+        try {
+            List<WebElement> addresses = DriverManager.getDriver().findElements(rowAddresses);
+            for (WebElement address : addresses) {
+                String text = address.getText();
+                if (text.contains(name)) {
+                    return true;
+                }
+            }
+            return false;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Đếm số lượng địa chỉ mặc định. */
+    public int countDefaultAddresses() {
+        try {
+            int count = 0;
+            List<WebElement> addresses = DriverManager.getDriver().findElements(rowAddresses);
+            for (WebElement address : addresses) {
+                String text = address.getText().toLowerCase();
+                if (text.contains("mặc định") || text.contains("default")) {
+                    count++;
+                }
+            }
+            return count;
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
     /** Lay validation message cua truong Ho ten (HTML5 validation). */
     public String getFullNameValidationMessage() {
         try {
@@ -252,6 +363,45 @@ public class AddressPage extends GeneralPage {
             // Lay validation message tu HTML5 (neu co)
             String validationMsg = (String) ((org.openqa.selenium.JavascriptExecutor) DriverManager.getDriver())
                     .executeScript("return arguments[0].validationMessage;", fullNameInput);
+            return validationMsg != null ? validationMsg.trim() : "";
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    /** Lay validation message cua truong So dien thoai (HTML5 validation). */
+    public String getPhoneValidationMessage() {
+        try {
+            WebElement phoneInput = DriverManager.getDriver().findElement(txtPhone);
+            // Lay validation message tu HTML5 (neu co)
+            String validationMsg = (String) ((org.openqa.selenium.JavascriptExecutor) DriverManager.getDriver())
+                    .executeScript("return arguments[0].validationMessage;", phoneInput);
+            return validationMsg != null ? validationMsg.trim() : "";
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    /** Lay validation message cua truong Tinh/Thanh pho (HTML5 validation). */
+    public String getProvinceValidationMessage() {
+        try {
+            WebElement provinceInput = DriverManager.getDriver().findElement(txtProvince);
+            // Lay validation message tu HTML5 (neu co)
+            String validationMsg = (String) ((org.openqa.selenium.JavascriptExecutor) DriverManager.getDriver())
+                    .executeScript("return arguments[0].validationMessage;", provinceInput);
+            return validationMsg != null ? validationMsg.trim() : "";
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    /** Lay validation message cua truong Dia chi chi tiet (HTML5 validation). */
+    public String getAddressDetailValidationMessage() {
+        try {
+            WebElement addressDetailInput = DriverManager.getDriver().findElement(txtAddressDetail);
+            // Lay validation message tu HTML5 (neu co)
+            String validationMsg = (String) ((org.openqa.selenium.JavascriptExecutor) DriverManager.getDriver())
+                    .executeScript("return arguments[0].validationMessage;", addressDetailInput);
             return validationMsg != null ? validationMsg.trim() : "";
         } catch (Exception e) {
             return "";
@@ -267,10 +417,167 @@ public class AddressPage extends GeneralPage {
 
     public boolean isOnAddressFormPage() {
         String url = DriverManager.getDriver().getCurrentUrl();
-        return url.contains("/add/") || url.contains("/edit/");
+        // Kiểm tra URL có chứa /add/ hoặc /edit/ (cho trang riêng)
+        if (url.contains("/add/") || url.contains("/edit/")) {
+            return true;
+        }
+        
+        // Kiểm tra modal có hiển thị không
+        try {
+            // Kiểm tra modal addressModal (trang addresses.html)
+            List<WebElement> addressModals = DriverManager.getDriver().findElements(By.id("addressModal"));
+            if (!addressModals.isEmpty()) {
+                WebElement modal = addressModals.get(0);
+                String displayStyle = modal.getCssValue("display");
+                if (!"none".equals(displayStyle)) {
+                    return true;
+                }
+            }
+            
+            // Kiểm tra modal addressFormView (trang checkout.html)
+            List<WebElement> formViews = DriverManager.getDriver().findElements(By.id("addressFormView"));
+            if (!formViews.isEmpty()) {
+                WebElement formView = formViews.get(0);
+                String displayStyle = formView.getCssValue("display");
+                if (!"none".equals(displayStyle)) {
+                    return true;
+                }
+            }
+            
+            return false;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     public String getCurrentUrl() {
         return DriverManager.getDriver().getCurrentUrl();
+    }
+
+    // ----------------------------------------------------------------
+    // Form Field Checkers - Kiểm tra sự tồn tại của các trường
+    // ----------------------------------------------------------------
+
+    /** Kiểm tra có trường Số điện thoại không. */
+    public boolean hasPhoneField() {
+        try {
+            return DriverManager.getDriver().findElements(txtPhone).size() > 0;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Kiểm tra có trường Họ tên không. */
+    public boolean hasFullNameField() {
+        try {
+            return DriverManager.getDriver().findElements(txtFullName).size() > 0;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Kiểm tra có trường Tỉnh/Thành phố không. */
+    public boolean hasProvinceField() {
+        try {
+            // Kiểm tra cả select và hidden input
+            return DriverManager.getDriver().findElements(By.id("id_province_select")).size() > 0
+                    || DriverManager.getDriver().findElements(txtProvince).size() > 0;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Kiểm tra có trường Quận/Huyện không. */
+    public boolean hasDistrictField() {
+        try {
+            // Kiểm tra cả select và hidden input
+            return DriverManager.getDriver().findElements(By.id("id_district_select")).size() > 0
+                    || DriverManager.getDriver().findElements(txtDistrict).size() > 0;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Kiểm tra có trường Phường/Xã không. */
+    public boolean hasWardField() {
+        try {
+            // Kiểm tra cả select và hidden input
+            return DriverManager.getDriver().findElements(By.id("id_ward_select")).size() > 0
+                    || DriverManager.getDriver().findElements(txtWard).size() > 0;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Kiểm tra có trường Địa chỉ chi tiết không. */
+    public boolean hasAddressDetailField() {
+        try {
+            return DriverManager.getDriver().findElements(txtAddressDetail).size() > 0;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Kiểm tra có trường Loại địa chỉ (radio buttons) không. */
+    public boolean hasAddressTypeField() {
+        try {
+            List<WebElement> radioButtons = DriverManager.getDriver().findElements(
+                    By.cssSelector("input[type='radio'][name='address_type']")
+            );
+            return radioButtons.size() >= 2; // Phải có ít nhất 2 radio buttons
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Kiểm tra có checkbox "Đặt địa chỉ mặc định" không. */
+    public boolean hasDefaultCheckbox() {
+        try {
+            return DriverManager.getDriver().findElements(chkDefault).size() > 0;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Kiểm tra có nút Submit không. */
+    public boolean hasSubmitButton() {
+        try {
+            return DriverManager.getDriver().findElements(btnSubmit).size() > 0;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Kiểm tra form có trống không (các trường input không có giá trị). */
+    public boolean isFormEmpty() {
+        try {
+            // Kiểm tra trường Số điện thoại
+            WebElement phoneInput = DriverManager.getDriver().findElement(txtPhone);
+            if (!phoneInput.getAttribute("value").trim().isEmpty()) {
+                return false;
+            }
+            
+            // Kiểm tra trường Họ tên
+            WebElement fullNameInput = DriverManager.getDriver().findElement(txtFullName);
+            if (!fullNameInput.getAttribute("value").trim().isEmpty()) {
+                return false;
+            }
+            
+            // Kiểm tra trường Địa chỉ chi tiết
+            WebElement addressDetailInput = DriverManager.getDriver().findElement(txtAddressDetail);
+            if (!addressDetailInput.getAttribute("value").trim().isEmpty()) {
+                return false;
+            }
+            
+            // Kiểm tra hidden fields của province, district, ward
+            WebElement provinceHidden = DriverManager.getDriver().findElement(txtProvince);
+            if (!provinceHidden.getAttribute("value").trim().isEmpty()) {
+                return false;
+            }
+            
+            return true; // Form trống
+        } catch (Exception e) {
+            return false;
+        }
     }
 }
