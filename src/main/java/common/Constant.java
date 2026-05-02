@@ -2,9 +2,7 @@ package common;
 
 public class Constant {
 
-    public static final String SHOP_URL = "http://127.0.0.1:8000/";
-
-    public static final String SHOP_URL = "http://127.0.0.1:8000";
+    public static final String BASE_URL = "http://127.0.0.1:8000";
 
     // Sản phẩm mẫu dùng để seed giỏ hàng / đơn hàng trong test tự động
     public static final String SAMPLE_PRODUCT_ID = "SP001";
@@ -14,8 +12,8 @@ public class Constant {
     public static final String PASSWORD = "admin1234";
 
     // Tài khoản phụ — dùng cho các TC cần tài khoản riêng
-    public static final String USERNAME2 = "testuser2@example.com";
-    public static final String PASSWORD2 = "Test@123456";
+    public static final String USERNAME2 = "0349434950";
+    public static final String PASSWORD2 = "123456";
 
     // Thông tin đăng ký mới (dùng cho TC đăng ký)
     public static final String NEW_EMAIL    = "newuser_test@example.com";

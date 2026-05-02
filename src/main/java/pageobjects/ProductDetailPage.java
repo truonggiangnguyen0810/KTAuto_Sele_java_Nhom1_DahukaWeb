@@ -61,7 +61,7 @@ public class ProductDetailPage extends GeneralPage {
 
     /** Mo trang chi tiet san pham theo ID. */
     public void openById(String productId) {
-        DriverManager.getDriver().get(Constant.SHOP_URL + "product/" + productId + "/");
+        DriverManager.getDriver().get(Constant.BASE_URL + "product/" + productId + "/");
     }
 
     // ----------------------------------------------------------------
@@ -76,8 +76,7 @@ public class ProductDetailPage extends GeneralPage {
 
 
     /** Click nut "Them vao gio hang". */
-    public void clickAddToCart() {
-
+    public CartPage clickAddToCart() {
         DriverManager.getDriver().findElement(btnAddToCart).click();
         return new CartPage();
     }

@@ -54,49 +54,105 @@
     </test>
 
     <!-- ==================== CATALOG ==================== -->
-    <test name="TC11_CatalogLoadsWithProducts" preserve-order="true">
-        <classes><class name="testcases.CatalogTest"><methods><include name="TC11_CatalogLoadsWithProducts"/></methods></class></classes>
+    <test name="PRO_LIST1_TrangCatalogHienThiDanhSachSanPham" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST1_TrangCatalogHienThiDanhSachSanPham"/></methods></class></classes>
     </test>
-    <test name="TC12_ViewProductDetail" preserve-order="true">
-        <classes><class name="testcases.CatalogTest"><methods><include name="TC12_ViewProductDetail"/></methods></class></classes>
+    <test name="PRO_LIST2_LocSanPhamTheoSoLoiloc3LoiVa9Loi" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST2_LocSanPhamTheoSoLoiloc3LoiVa9Loi"/></methods></class></classes>
     </test>
-    <test name="TC13_AddToCompareShowsBar" preserve-order="true">
-        <classes><class name="testcases.CatalogTest"><methods><include name="TC13_AddToCompareShowsBar"/></methods></class></classes>
+    <test name="PRO_LIST3_LocSanPhamTheoKhoangGia4Den6TrieuVa6Den8Trieu" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST3_LocSanPhamTheoKhoangGia4Den6TrieuVa6Den8Trieu"/></methods></class></classes>
     </test>
-    <test name="TC14_CatalogPageTitle" preserve-order="true">
-        <classes><class name="testcases.CatalogTest"><methods><include name="TC14_CatalogPageTitle"/></methods></class></classes>
+    <test name="PRO_LIST4_KetHopLocLoiLocVaGiaCungLuc" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST4_KetHopLocLoiLocVaGiaCungLuc"/></methods></class></classes>
+    </test>
+    <test name="PRO_LIST5_SapXepSanPhamMoiNhat" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST5_SapXepSanPhamMoiNhat"/></methods></class></classes>
+    </test>
+    <test name="PRO_LIST6_SapXepSanPhamCuNhat" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST6_SapXepSanPhamCuNhat"/></methods></class></classes>
+    </test>
+    <test name="PRO_LIST7_ClickTimHieuThemChuyenSangChiTiet" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST7_ClickTimHieuThemChuyenSangChiTiet"/></methods></class></classes>
+    </test>
+    <test name="PRO_LIST8_PhanTrangDanhSachSanPham" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST8_PhanTrangDanhSachSanPham"/></methods></class></classes>
+    </test>
+    <test name="PRO_LIST9_LocKhongCoKetQua" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST9_LocKhongCoKetQua"/></methods></class></classes>
+    </test>
+    <test name="PRO_LIST10_ClickNutGioHangHienThongBaoThemVaoGio" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST10_ClickNutGioHangHienThongBaoThemVaoGio"/></methods></class></classes>
+    </test>
+    <test name="PRO_LIST11_ClickTimKiemHienPopupGiuaManHinh" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST11_ClickTimKiemHienPopupGiuaManHinh"/></methods></class></classes>
     </test>
 
-    <!-- ==================== CATALOG PRODUCT (A2) ==================== -->
-    <test name="F0001_TrangCatalogHienThiDanhSachSanPham" preserve-order="true">
-        <classes><class name="testcases.CatalogProductTest"><methods><include name="F0001_TrangCatalogHienThiDanhSachSanPham"/></methods></class></classes>
+    <!-- ==================== PRODUCT DETAIL ==================== -->
+    <test name="PRO_DETAIL1_BreadcrumbVaTenSPKhopNhau" preserve-order="true">
+        <classes><class name="testcases.DetailProduct"><methods><include name="PRO_DETAIL1_BreadcrumbVaTenSPKhopNhau"/></methods></class></classes>
     </test>
-    <test name="F0002_LocSanPhamTheoSoLoiloc3LoiVa9Loi" preserve-order="true">
-        <classes><class name="testcases.CatalogProductTest"><methods><include name="F0002_LocSanPhamTheoSoLoiloc3LoiVa9Loi"/></methods></class></classes>
+    <test name="PRO_DETAIL2_ThongTinDayDu" preserve-order="true">
+        <classes><class name="testcases.DetailProduct"><methods><include name="PRO_DETAIL2_ThongTinDayDu"/></methods></class></classes>
     </test>
-    <test name="F0003_LocSanPhamTheoKhoangGia4Den6TrieuVa6Den8Trieu" preserve-order="true">
-        <classes><class name="testcases.CatalogProductTest"><methods><include name="F0003_LocSanPhamTheoKhoangGia4Den6TrieuVa6Den8Trieu"/></methods></class></classes>
+    <test name="PRO_DETAIL3_ClickThumbnailAnhChinhThayDoi" preserve-order="true">
+        <classes><class name="testcases.DetailProduct"><methods><include name="PRO_DETAIL3_ClickThumbnailAnhChinhThayDoi"/></methods></class></classes>
     </test>
-    <test name="F0004_KetHopLocLoiLocVaGiaCungLuc" preserve-order="true">
-        <classes><class name="testcases.CatalogProductTest"><methods><include name="F0004_KetHopLocLoiLocVaGiaCungLuc"/></methods></class></classes>
+    <test name="PRO_DETAIL4_ThemGioHangHienThongBao" preserve-order="true">
+        <classes><class name="testcases.DetailProduct"><methods><include name="PRO_DETAIL4_ThemGioHangHienThongBao"/></methods></class></classes>
     </test>
-    <test name="F0005_SapXepSanPhamMoiNhat" preserve-order="true">
-        <classes><class name="testcases.CatalogProductTest"><methods><include name="F0005_SapXepSanPhamMoiNhat"/></methods></class></classes>
+    <test name="PRO_DETAIL5_BuyNowIncreasesCartQuantity" preserve-order="true">
+        <classes><class name="testcases.DetailProduct"><methods><include name="PRO_DETAIL5_BuyNowIncreasesCartQuantity"/></methods></class></classes>
     </test>
-    <test name="F0006_SapXepSanPhamCuNhat" preserve-order="true">
-        <classes><class name="testcases.CatalogProductTest"><methods><include name="F0006_SapXepSanPhamCuNhat"/></methods></class></classes>
+    <test name="PRO_DETAIL6_TabThongSoHienThiDayDuThongSo" preserve-order="true">
+        <classes><class name="testcases.DetailProduct"><methods><include name="PRO_DETAIL6_TabThongSoHienThiDayDuThongSo"/></methods></class></classes>
     </test>
-    <test name="F0007_ClickTimHieuThemChuyenSangChiTiet" preserve-order="true">
-        <classes><class name="testcases.CatalogProductTest"><methods><include name="F0007_ClickTimHieuThemChuyenSangChiTiet"/></methods></class></classes>
+    <test name="PRO_DETAIL7_ChuyenTabTinhNangVaMoTaChiTiet" preserve-order="true">
+        <classes><class name="testcases.DetailProduct"><methods><include name="PRO_DETAIL7_ChuyenTabTinhNangVaMoTaChiTiet"/></methods></class></classes>
     </test>
-    <test name="F0008_PhanTrangDanhSachSanPham" preserve-order="true">
-        <classes><class name="testcases.CatalogProductTest"><methods><include name="F0008_PhanTrangDanhSachSanPham"/></methods></class></classes>
+
+    <!-- ==================== COMPARISON ==================== -->
+    <test name="PRO_COM1_ThemSanPhamVaoDanhSachSoSanh" preserve-order="true">
+        <classes><class name="testcases.ComparisonTest"><methods><include name="PRO_COM1_ThemSanPhamVaoDanhSachSoSanh"/></methods></class></classes>
     </test>
-    <test name="F0009_LocKhongCoKetQua" preserve-order="true">
-        <classes><class name="testcases.CatalogProductTest"><methods><include name="F0009_LocKhongCoKetQua"/></methods></class></classes>
+    <test name="PRO_COM2_ThemSPDaCoTrongDanhSachCanhBaoTrung" preserve-order="true">
+        <classes><class name="testcases.ComparisonTest"><methods><include name="PRO_COM2_ThemSPDaCoTrongDanhSachCanhBaoTrung"/></methods></class></classes>
     </test>
-    <test name="F0010_URLCatalogDungDinhDang" preserve-order="true">
-        <classes><class name="testcases.CatalogProductTest"><methods><include name="F0010_URLCatalogDungDinhDang"/></methods></class></classes>
+    <test name="PRO_COM3_ThemSPThu2NutSoSanhNgayDuocKichHoat" preserve-order="true">
+        <classes><class name="testcases.ComparisonTest"><methods><include name="PRO_COM3_ThemSPThu2NutSoSanhNgayDuocKichHoat"/></methods></class></classes>
+    </test>
+    <test name="PRO_COM4_Du3SPVaCanhBaoKhiThemSPThu4" preserve-order="true">
+        <classes><class name="testcases.ComparisonTest"><methods><include name="PRO_COM4_Du3SPVaCanhBaoKhiThemSPThu4"/></methods></class></classes>
+    </test>
+    <test name="PRO_COM5_XoaTatCaThanhSoSanhBienMat" preserve-order="true">
+        <classes><class name="testcases.ComparisonTest"><methods><include name="PRO_COM5_XoaTatCaThanhSoSanhBienMat"/></methods></class></classes>
+    </test>
+    <test name="PRO_COM6_DieuHuongDenTrangSoSanhSanPham" preserve-order="true">
+        <classes><class name="testcases.ComparisonTest"><methods><include name="PRO_COM6_DieuHuongDenTrangSoSanhSanPham"/></methods></class></classes>
+    </test>
+    <test name="PRO_COM7_NutThayDoiMoModalVaThayTheSanPham" preserve-order="true">
+        <classes><class name="testcases.ComparisonTest"><methods><include name="PRO_COM7_NutThayDoiMoModalVaThayTheSanPham"/></methods></class></classes>
+    </test>
+    <test name="PRO_COM8_NutThemSanPhamMoModalVaThemVaoSoSanh" preserve-order="true">
+        <classes><class name="testcases.ComparisonTest"><methods><include name="PRO_COM8_NutThemSanPhamMoModalVaThemVaoSoSanh"/></methods></class></classes>
+    </test>
+    <test name="PRO_COM9_BangSoSanhDayDu7ThongSoKyThuat" preserve-order="true">
+        <classes><class name="testcases.ComparisonTest"><methods><include name="PRO_COM9_BangSoSanhDayDu7ThongSoKyThuat"/></methods></class></classes>
+    </test>
+    <test name="PRO_COM10_XoaSanPhamKhoiBangSoSanhBangNutX" preserve-order="true">
+        <classes><class name="testcases.ComparisonTest"><methods><include name="PRO_COM10_XoaSanPhamKhoiBangSoSanhBangNutX"/></methods></class></classes>
+    </test>
+    <test name="PRO_COM11_ThongTinSPTrangSoSanhKhopVoiCatalog" preserve-order="true">
+        <classes><class name="testcases.ComparisonTest"><methods><include name="PRO_COM11_ThongTinSPTrangSoSanhKhopVoiCatalog"/></methods></class></classes>
+    </test>
+    <test name="PRO_COM12_XoaHetTatCaSPKhoiBangSoSanh" preserve-order="true">
+        <classes><class name="testcases.ComparisonTest"><methods><include name="PRO_COM12_XoaHetTatCaSPKhoiBangSoSanh"/></methods></class></classes>
+    </test>
+    <test name="PRO_COM13_ModalKhongHienThiSPDaCoTrongBang" preserve-order="true">
+        <classes><class name="testcases.ComparisonTest"><methods><include name="PRO_COM13_ModalKhongHienThiSPDaCoTrongBang"/></methods></class></classes>
+    </test>
+    <test name="PRO_COM14_ClickMuaNgayTuBangSoSanh" preserve-order="true">
+        <classes><class name="testcases.ComparisonTest"><methods><include name="PRO_COM14_ClickMuaNgayTuBangSoSanh"/></methods></class></classes>
     </test>
 
     <!-- ==================== WARRANTY ==================== -->
@@ -114,11 +170,8 @@
     </test>
 
     <!-- ==================== CART ==================== -->
-    <test name="CART001_ShowCartWithProducts" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART001_ShowCartWithProducts"/></methods></class></classes>
-    </test>
-    <test name="CART002_ShowEmptyCart" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART002_ShowEmptyCart"/></methods></class></classes>
+    <test name="CART001_ShowEmptyCart" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART001_ShowEmptyCart"/></methods></class></classes>
     </test>
     <test name="CART003_AddProductToCart" preserve-order="true">
         <classes><class name="testcases.CartTest"><methods><include name="CART003_AddProductToCart"/></methods></class></classes>
@@ -126,158 +179,210 @@
     <test name="CART004_AddExistingProductIncreasesQty" preserve-order="true">
         <classes><class name="testcases.CartTest"><methods><include name="CART004_AddExistingProductIncreasesQty"/></methods></class></classes>
     </test>
-    <test name="CART005_AddOutOfStockShowsError" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART005_AddOutOfStockShowsError"/></methods></class></classes>
-    </test>
     <test name="CART006_IncreaseQuantity" preserve-order="true">
         <classes><class name="testcases.CartTest"><methods><include name="CART006_IncreaseQuantity"/></methods></class></classes>
-    </test>
-    <test name="CART007_IncreaseQtyBeyondStock" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART007_IncreaseQtyBeyondStock"/></methods></class></classes>
     </test>
     <test name="CART008_DecreaseQuantity" preserve-order="true">
         <classes><class name="testcases.CartTest"><methods><include name="CART008_DecreaseQuantity"/></methods></class></classes>
     </test>
-    <test name="CART009_PreventQtyLessThanOne" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART009_PreventQtyLessThanOne"/></methods></class></classes>
+    <test name="CART010_DeleteSelectedProducts" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART010_DeleteSelectedProducts"/></methods></class></classes>
     </test>
-    <test name="CART010_ValidQuantityInput" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART010_ValidQuantityInput"/></methods></class></classes>
+    <test name="CART011_CancelDeleteSelectedProducts" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART011_CancelDeleteSelectedProducts"/></methods></class></classes>
     </test>
-    <test name="CART011_InvalidQuantityZero" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART011_InvalidQuantityZero"/></methods></class></classes>
+    <test name="CART012_DeleteSingleProduct" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART012_DeleteSingleProduct"/></methods></class></classes>
     </test>
-    <test name="CART012_InvalidQuantityNegative" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART012_InvalidQuantityNegative"/></methods></class></classes>
+    <test name="CART014_EmptyCartBlocksCheckout" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART014_EmptyCartBlocksCheckout"/></methods></class></classes>
     </test>
-    <test name="CART013_DeleteProduct" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART013_DeleteProduct"/></methods></class></classes>
+    <test name="CART015_CheckoutWithSelectedProducts" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART015_CheckoutWithSelectedProducts"/></methods></class></classes>
     </test>
-    <test name="CART014_ConfirmDelete" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART014_ConfirmDelete"/></methods></class></classes>
+    <test name="CART018_IncreaseDeposit" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART018_IncreaseDeposit"/></methods></class></classes>
     </test>
-    <test name="CART015_CancelDelete" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART015_CancelDelete"/></methods></class></classes>
+    <test name="CART019_DecreaseDeposit" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART019_DecreaseDeposit"/></methods></class></classes>
     </test>
-    <test name="CART016_EmptyCartBlocksCheckout" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART016_EmptyCartBlocksCheckout"/></methods></class></classes>
+    <test name="CART020_MaxDepositLimit" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART020_MaxDepositLimit"/></methods></class></classes>
     </test>
-    <test name="CART017_TotalPriceCorrect" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART017_TotalPriceCorrect"/></methods></class></classes>
+    <test name="CART021_MinDepositLimit" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART021_MinDepositLimit"/></methods></class></classes>
     </test>
-    <test name="CART018_TransferDataToCheckout" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART018_TransferDataToCheckout"/></methods></class></classes>
+    <test name="CART023_PassDepositToCheckout" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART023_PassDepositToCheckout"/></methods></class></classes>
     </test>
-    <test name="CART019_ShowDeposit" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART019_ShowDeposit"/></methods></class></classes>
+    <test name="CART024_DisplayQRAndCompleteOrder" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART024_DisplayQRAndCompleteOrder"/></methods></class></classes>
     </test>
-    <test name="CART020_IncreaseDeposit" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART020_IncreaseDeposit"/></methods></class></classes>
+    <test name="CART039_UnauthenticatedUserCannotCheckout" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART039_UnauthenticatedUserCannotCheckout"/></methods></class></classes>
     </test>
-    <test name="CART021_DecreaseDeposit" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART021_DecreaseDeposit"/></methods></class></classes>
-    </test>
-    <test name="CART022_MaxDepositFiftyPercent" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART022_MaxDepositFiftyPercent"/></methods></class></classes>
-    </test>
-    <test name="CART023_MinDepositTenPercent" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART023_MinDepositTenPercent"/></methods></class></classes>
-    </test>
-    <test name="CART024_DepositCalculation" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART024_DepositCalculation"/></methods></class></classes>
-    </test>
-    <test name="CART025_TransferDepositData" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART025_TransferDepositData"/></methods></class></classes>
-    </test>
-    <test name="CART026_TransferWithoutDeposit" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART026_TransferWithoutDeposit"/></methods></class></classes>
-    </test>
-    <test name="CART027_TransferWithDepositShowsQR" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART027_TransferWithDepositShowsQR"/></methods></class></classes>
-    </test>
-    <test name="CART028_ShowQR" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART028_ShowQR"/></methods></class></classes>
-    </test>
-    <test name="CART029_QrExpires" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART029_QrExpires"/></methods></class></classes>
-    </test>
-    <test name="CART030_ConfirmPaymentSuccess" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART030_ConfirmPaymentSuccess"/></methods></class></classes>
-    </test>
-    <test name="CART031_CashWithoutDepositBlocked" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART031_CashWithoutDepositBlocked"/></methods></class></classes>
-    </test>
-    <test name="CART032_CashWithDepositAllowed" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART032_CashWithDepositAllowed"/></methods></class></classes>
-    </test>
-    <test name="CART033_CashUiBold" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART033_CashUiBold"/></methods></class></classes>
-    </test>
-    <test name="CART034_ShowTransferDepositNotice" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART034_ShowTransferDepositNotice"/></methods></class></classes>
-    </test>
-    <test name="CART035_CompleteCashPayment" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART035_CompleteCashPayment"/></methods></class></classes>
-    </test>
-    <test name="CART036_NoAddressBlocksCheckout" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="CART036_NoAddressBlocksCheckout"/></methods></class></classes>
+    <test name="CART040_UnauthenticatedUserWithAddressCanCheckout" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART040_UnauthenticatedUserWithAddressCanCheckout"/></methods></class></classes>
     </test>
 
     <!-- ==================== PROFILE ==================== -->
-    <test name="TC24_ProfilePageLoadsAfterLogin" preserve-order="true">
-        <classes><class name="testcases.ProfileTest"><methods><include name="TC24_ProfilePageLoadsAfterLogin"/></methods></class></classes>
+    <test name="PRF001_ProfilePageLoadsAfterLogin" preserve-order="true">
+        <classes><class name="testcases.ProfileTest"><methods><include name="PRF001_ProfilePageLoadsAfterLogin"/></methods></class></classes>
     </test>
-    <test name="TC25_UpdateNameSuccess" preserve-order="true">
-        <classes><class name="testcases.ProfileTest"><methods><include name="TC25_UpdateNameSuccess"/></methods></class></classes>
+    <test name="PRF002_AccessProfileWithoutLogin" preserve-order="true">
+        <classes><class name="testcases.ProfileTest"><methods><include name="PRF002_AccessProfileWithoutLogin"/></methods></class></classes>
     </test>
-    <test name="TC26_NavigateToChangePassword" preserve-order="true">
-        <classes><class name="testcases.ProfileTest"><methods><include name="TC26_NavigateToChangePassword"/></methods></class></classes>
+    <test name="PRF004_UpdateNameSuccess" preserve-order="true">
+        <classes><class name="testcases.ProfileTest"><methods><include name="PRF004_UpdateNameSuccess"/></methods></class></classes>
     </test>
-    <test name="TC27_ChangePasswordWithWrongOldPassword" preserve-order="true">
-        <classes><class name="testcases.ProfileTest"><methods><include name="TC27_ChangePasswordWithWrongOldPassword"/></methods></class></classes>
+    <test name="PRF005_UpdateEmailSuccess" preserve-order="true">
+        <classes><class name="testcases.ProfileTest"><methods><include name="PRF005_UpdateEmailSuccess"/></methods></class></classes>
     </test>
-    <test name="TC28_ChangePasswordWithConfirmMismatch" preserve-order="true">
-        <classes><class name="testcases.ProfileTest"><methods><include name="TC28_ChangePasswordWithConfirmMismatch"/></methods></class></classes>
+    <test name="PRF006_UpdateEmailInvalidFormat" preserve-order="true">
+        <classes><class name="testcases.ProfileTest"><methods><include name="PRF006_UpdateEmailInvalidFormat"/></methods></class></classes>
+    </test>
+    <test name="PRF007_UpdatePhoneSuccess" preserve-order="true">
+        <classes><class name="testcases.ProfileTest"><methods><include name="PRF007_UpdatePhoneSuccess"/></methods></class></classes>
+    </test>
+    <test name="PRF008_UpdateGender" preserve-order="true">
+        <classes><class name="testcases.ProfileTest"><methods><include name="PRF008_UpdateGender"/></methods></class></classes>
+    </test>
+    <test name="PRF009_UpdateWithEmptyName" preserve-order="true">
+        <classes><class name="testcases.ProfileTest"><methods><include name="PRF009_UpdateWithEmptyName"/></methods></class></classes>
+    </test>
+    <test name="PRF010_UpdateBirthdaySuccess" preserve-order="true">
+        <classes><class name="testcases.ProfileTest"><methods><include name="PRF010_UpdateBirthdaySuccess"/></methods></class></classes>
+    </test>
+    <test name="PRF011_UpdateBirthdayFuture" preserve-order="true">
+        <classes><class name="testcases.ProfileTest"><methods><include name="PRF011_UpdateBirthdayFuture"/></methods></class></classes>
+    </test>
+    <test name="PRF013_SaveWithoutChanges" preserve-order="true">
+        <classes><class name="testcases.ProfileTest"><methods><include name="PRF013_SaveWithoutChanges"/></methods></class></classes>
+    </test>
+    <test name="PRF014_UpdateNameWithSpecialChars" preserve-order="true">
+        <classes><class name="testcases.ProfileTest"><methods><include name="PRF014_UpdateNameWithSpecialChars"/></methods></class></classes>
+    </test>
+    <test name="PRF015_UpdateNameExceeds150Chars" preserve-order="true">
+        <classes><class name="testcases.ProfileTest"><methods><include name="PRF015_UpdateNameExceeds150Chars"/></methods></class></classes>
+    </test>
+    <test name="PRF016_NavigateToChangePassword" preserve-order="true">
+        <classes><class name="testcases.ProfileTest"><methods><include name="PRF016_NavigateToChangePassword"/></methods></class></classes>
     </test>
 
     <!-- ==================== ADDRESS ==================== -->
-    <test name="TC29_AddressListLoadsAfterLogin" preserve-order="true">
-        <classes><class name="testcases.AddressTest"><methods><include name="TC29_AddressListLoadsAfterLogin"/></methods></class></classes>
+    <test name="TC_DA001_DisplayAddressListSuccessfully" preserve-order="true">
+        <classes><class name="testcases.AddressTest"><methods><include name="TC_DA001_DisplayAddressListSuccessfully"/></methods></class></classes>
     </test>
-    <test name="TC30_OpenAddAddressForm" preserve-order="true">
-        <classes><class name="testcases.AddressTest"><methods><include name="TC30_OpenAddAddressForm"/></methods></class></classes>
+    <test name="TC_DA003_OpenAddAddressForm" preserve-order="true">
+        <classes><class name="testcases.AddressTest"><methods><include name="TC_DA003_OpenAddAddressForm"/></methods></class></classes>
     </test>
-    <test name="TC31_AddAddressWithEmptyFields" preserve-order="true">
-        <classes><class name="testcases.AddressTest"><methods><include name="TC31_AddAddressWithEmptyFields"/></methods></class></classes>
+    <test name="TC_DA004_AddAddressMissingName" preserve-order="true">
+        <classes><class name="testcases.AddressTest"><methods><include name="TC_DA004_AddAddressMissingName"/></methods></class></classes>
     </test>
-    <test name="TC32_EditFirstAddress" preserve-order="true">
-        <classes><class name="testcases.AddressTest"><methods><include name="TC32_EditFirstAddress"/></methods></class></classes>
+    <test name="TC_DA005_AddAddressMissingPhone" preserve-order="true">
+        <classes><class name="testcases.AddressTest"><methods><include name="TC_DA005_AddAddressMissingPhone"/></methods></class></classes>
     </test>
-    <test name="TC33_DeleteFirstAddress" preserve-order="true">
-        <classes><class name="testcases.AddressTest"><methods><include name="TC33_DeleteFirstAddress"/></methods></class></classes>
+    <test name="TC_DA006_AddAddressWithInvalidPhone" preserve-order="true">
+        <classes><class name="testcases.AddressTest"><methods><include name="TC_DA006_AddAddressWithInvalidPhone"/></methods></class></classes>
     </test>
-
-    <!-- ==================== COMPARISON ==================== -->
-    <test name="I001_DieuHuongDenTrangSoSanhSanPham" preserve-order="true">
-        <classes><class name="testcases.ComparisonTest"><methods><include name="I001_DieuHuongDenTrangSoSanhSanPham"/></methods></class></classes>
+    <test name="TC_DA007_AddAddressMissingProvince" preserve-order="true">
+        <classes><class name="testcases.AddressTest"><methods><include name="TC_DA007_AddAddressMissingProvince"/></methods></class></classes>
     </test>
-    <test name="I003_NutThayDoiMoModalVaThayTheSanPham" preserve-order="true">
-        <classes><class name="testcases.ComparisonTest"><methods><include name="I003_NutThayDoiMoModalVaThayTheSanPham"/></methods></class></classes>
+    <test name="TC_DA008_AddAddressMissingDistrict" preserve-order="true">
+        <classes><class name="testcases.AddressTest"><methods><include name="TC_DA008_AddAddressMissingDistrict"/></methods></class></classes>
     </test>
-    <test name="I004_NutThemSanPhamMoModalVaThemVaoSoSanh" preserve-order="true">
-        <classes><class name="testcases.ComparisonTest"><methods><include name="I004_NutThemSanPhamMoModalVaThemVaoSoSanh"/></methods></class></classes>
+    <test name="TC_DA009_AddAddressMissingWard" preserve-order="true">
+        <classes><class name="testcases.AddressTest"><methods><include name="TC_DA009_AddAddressMissingWard"/></methods></class></classes>
     </test>
-    <test name="I005_BangSoSanhDayDu7ThongSoKyThuat" preserve-order="true">
-        <classes><class name="testcases.ComparisonTest"><methods><include name="I005_BangSoSanhDayDu7ThongSoKyThuat"/></methods></class></classes>
+    <test name="TC_DA010_AddAddressMissingAddressDetail" preserve-order="true">
+        <classes><class name="testcases.AddressTest"><methods><include name="TC_DA010_AddAddressMissingAddressDetail"/></methods></class></classes>
     </test>
-    <test name="I006_XoaSanPhamKhoiBangSoSanhBangNutX" preserve-order="true">
-        <classes><class name="testcases.ComparisonTest"><methods><include name="I006_XoaSanPhamKhoiBangSoSanhBangNutX"/></methods></class></classes>
+    <test name="TC_DA012_AddAddressAndSetAsDefault" preserve-order="true">
+        <classes><class name="testcases.AddressTest"><methods><include name="TC_DA012_AddAddressAndSetAsDefault"/></methods></class></classes>
+    </test>
+    <test name="TC_DA013_ClosePopupWithoutSaving" preserve-order="true">
+        <classes><class name="testcases.AddressTest"><methods><include name="TC_DA013_ClosePopupWithoutSaving"/></methods></class></classes>
+    </test>
+    <test name="TC_DA016_UpdateAddressWithEmptyRequiredField" preserve-order="true">
+        <classes><class name="testcases.AddressTest"><methods><include name="TC_DA016_UpdateAddressWithEmptyRequiredField"/></methods></class></classes>
+    </test>
+    <test name="TC_DA018_UpdateAddressSuccessfully" preserve-order="true">
+        <classes><class name="testcases.AddressTest"><methods><include name="TC_DA018_UpdateAddressSuccessfully"/></methods></class></classes>
+    </test>
+    <test name="TC_DA019_CloseEditPopupWithoutSaving" preserve-order="true">
+        <classes><class name="testcases.AddressTest"><methods><include name="TC_DA019_CloseEditPopupWithoutSaving"/></methods></class></classes>
+    </test>
+    <test name="TC_DA020_CancelDeleteAddress" preserve-order="true">
+        <classes><class name="testcases.AddressTest"><methods><include name="TC_DA020_CancelDeleteAddress"/></methods></class></classes>
+    </test>
+    <test name="TC_DA021_DeleteAddressSuccessfully" preserve-order="true">
+        <classes><class name="testcases.AddressTest"><methods><include name="TC_DA021_DeleteAddressSuccessfully"/></methods></class></classes>
     </test>
 
     <!-- ==================== ORDER ==================== -->
-    <test name="Order_AllManualCases" preserve-order="true">
+    <test name="ORD001_ViewOrderListWithOrders" preserve-order="true">
+        <classes><class name="testcases.OrderTest"><methods><include name="ORD001_ViewOrderListWithOrders"/></methods></class></classes>
+    </test>
+    <test name="ORD002_ViewOrderListWhenEmpty" preserve-order="true">
+        <classes><class name="testcases.OrderTest"><methods><include name="ORD002_ViewOrderListWhenEmpty"/></methods></class></classes>
+    </test>
+    <test name="ORD003_AccessOrdersWithoutLogin" preserve-order="true">
+        <classes><class name="testcases.OrderTest"><methods><include name="ORD003_AccessOrdersWithoutLogin"/></methods></class></classes>
+    </test>
+    <test name="ORD004_PaginationWithMoreThan5Orders" preserve-order="true">
+        <classes><class name="testcases.OrderTest"><methods><include name="ORD004_PaginationWithMoreThan5Orders"/></methods></class></classes>
+    </test>
+    <test name="ORD005_CancelButtonVisibility" preserve-order="true">
+        <classes><class name="testcases.OrderTest"><methods><include name="ORD005_CancelButtonVisibility"/></methods></class></classes>
+    </test>
+    <test name="ORD006_ReorderButtonOnAllOrders" preserve-order="true">
+        <classes><class name="testcases.OrderTest"><methods><include name="ORD006_ReorderButtonOnAllOrders"/></methods></class></classes>
+    </test>
+    <test name="ORD007_OrdersSortedByNewest" preserve-order="true">
+        <classes><class name="testcases.OrderTest"><methods><include name="ORD007_OrdersSortedByNewest"/></methods></class></classes>
+    </test>
+    <test name="ORD008_ViewOrderDetail" preserve-order="true">
+        <classes><class name="testcases.OrderTest"><methods><include name="ORD008_ViewOrderDetail"/></methods></class></classes>
+    </test>
+    <test name="ORD009_StatusStepsDisplayCorrectly" preserve-order="true">
+        <classes><class name="testcases.OrderTest"><methods><include name="ORD009_StatusStepsDisplayCorrectly"/></methods></class></classes>
+    </test>
+    <test name="ORD010_CancelButtonHiddenForCompletedOrder" preserve-order="true">
+        <classes><class name="testcases.OrderTest"><methods><include name="ORD010_CancelButtonHiddenForCompletedOrder"/></methods></class></classes>
+    </test>
+    <test name="ORD011_AccessOtherUserOrderReturns404" preserve-order="true">
+        <classes><class name="testcases.OrderTest"><methods><include name="ORD011_AccessOtherUserOrderReturns404"/></methods></class></classes>
+    </test>
+    <test name="ORD012_AccessNonExistentOrderReturns404" preserve-order="true">
+        <classes><class name="testcases.OrderTest"><methods><include name="ORD012_AccessNonExistentOrderReturns404"/></methods></class></classes>
+    </test>
+    <test name="ORD014_CancelOrderWithPresetReason" preserve-order="true">
+        <classes><class name="testcases.OrderTest"><methods><include name="ORD014_CancelOrderWithPresetReason"/></methods></class></classes>
+    </test>
+    <test name="ORD021_ReorderCompletedOrder" preserve-order="true">
+        <classes><class name="testcases.OrderTest"><methods><include name="ORD021_ReorderCompletedOrder"/></methods></class></classes>
+    </test>
+
+    <!-- ==================== CHANGE PASSWORD ==================== -->
+    <!-- Gom 1 block: CPW001->002->003->017 co dependsOnMethods -->
+    <test name="ChangePasswordTest_Suite" preserve-order="true">
         <classes>
-            <class name="testcases.OrderTest"/>
+            <class name="testcases.ChangePasswordTest">
+                <methods>
+                    <include name="CPW001_ChangePasswordSuccess"/>
+                    <include name="CPW002_LoginWithNewPasswordAfterChange"/>
+                    <include name="CPW003_OldPasswordInvalidAfterChange"/>
+                    <include name="CPW004_WrongOldPassword"/>
+                    <include name="CPW005_NewPasswordMismatch"/>
+                    <include name="CPW006_EmptyOldPassword"/>
+                    <include name="CPW007_EmptyNewPassword"/>
+                    <include name="CPW008_EmptyConfirmPassword"/>
+                    <include name="CPW009_AllFieldsEmpty"/>
+                    <include name="CPW010_NewPasswordSameAsOld"/>
+                    <include name="CPW011_NewPasswordTooShort"/>
+                    <include name="CPW017_SessionValidAfterPasswordChange"/>
+                </methods>
+            </class>
         </classes>
     </test>
 

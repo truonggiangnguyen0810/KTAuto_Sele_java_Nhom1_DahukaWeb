@@ -11,109 +11,109 @@ import java.time.Duration;
 import java.util.List;
 
 /**
- * WarrantyPage — trang tra cứu bảo hành (/warranty/lookup/) và kết quả (/warranty/detail/<serial>/).
+ * WarrantyPage — trang tra cứu bảo hành.
  *
- * Locators từ warranty/lookup.html:
- *   - input[name='q'] → ô nhập serial/SĐT
- *   - button[type='submit'].btn-minimal → nút "Kiểm tra thông tin"
- *   - .results-list → danh sách kết quả
- *   - .result-item → từng kết quả
+ * URL: /warranty/  (duy nhất, dùng GET param ?q= để tìm kiếm)
+ * Template: warranty/warranty.html
  *
- * Locators từ warranty/detail.html:
- *   - .status-header → trạng thái bảo hành
- *   - .info-item → từng thông tin (serial, sản phẩm, chủ sở hữu...)
- *   - .timeline-item → từng lịch sử bảo trì
+ * Locators — Form tìm kiếm:
+ *   - input[name='q']            → ô nhập mã đơn hàng
+ *   - button[type='submit'].btn-minimal → nút "TRA CỨU NGAY"
+ *
+ * Locators — Kết quả (hiển thị inline trên cùng trang):
+ *   - .warranty-results          → container kết quả (chỉ có khi có kết quả)
+ *   - .warranty-order-group      → từng nhóm đơn hàng
+ *   - .order-code-value          → mã đơn hàng trong kết quả
+ *   - .warranty-result-item-card → từng sản phẩm trong kết quả
+ *   - .item-name                 → tên sản phẩm
+ *   - .date-expiry               → ngày hết hạn bảo hành
  */
 public class WarrantyPage extends GeneralPage {
 
     // ----------------------------------------------------------------
-    // Locators — Lookup page
+    // Locators — Form tìm kiếm
     // ----------------------------------------------------------------
     private final By txtSearch       = By.cssSelector("input[name='q']");
     private final By btnSearch       = By.cssSelector("button[type='submit'].btn-minimal");
-    private final By rowResults      = By.cssSelector(".result-item");
-    private final By lblResultSerial = By.cssSelector(".result-item div:first-child div:first-child");
 
     // ----------------------------------------------------------------
-    // Locators — Detail page
+    // Locators — Kết quả tìm kiếm (inline trên cùng trang)
     // ----------------------------------------------------------------
-    private final By lblStatus       = By.cssSelector(".status-header div:last-child");
-    private final By rowInfoItems    = By.cssSelector(".info-item");
-    private final By rowTimeline     = By.cssSelector(".timeline-item");
-    private final By lblEmptyHistory = By.cssSelector(".empty-state h4");
-    private final By lnkBackToLookup = By.cssSelector("a[href*='warranty']");
+    private final By divResults      = By.cssSelector(".warranty-results");
+    private final By rowOrderGroups  = By.cssSelector(".warranty-order-group");
+    private final By rowResultItems  = By.cssSelector(".warranty-result-item-card");
+    private final By lblOrderCode    = By.cssSelector(".order-code-value");
+    private final By lblItemName     = By.cssSelector(".item-name");
+    private final By lblDateExpiry   = By.cssSelector(".date-expiry");
 
     // ----------------------------------------------------------------
     // Navigation
     // ----------------------------------------------------------------
 
-    /** Mở trang tra cứu bảo hành. */
+    /** Mở trang tra cứu bảo hành. URL: /warranty/ */
     public void open() {
-        DriverManager.getDriver().get(Constant.SHOP_URL + "warranty/lookup/");
-    }
-
-    /** Mở trang kết quả bảo hành theo serial. */
-    public void openDetail(String serial) {
-        DriverManager.getDriver().get(Constant.SHOP_URL + "warranty/detail/" + serial + "/");
+        DriverManager.getDriver().get(Constant.BASE_URL + "/warranty/");
     }
 
     // ----------------------------------------------------------------
     // Actions
     // ----------------------------------------------------------------
 
-    /** Nhập từ khóa và click tìm kiếm. */
+    /**
+     * Nhập từ khóa vào ô tìm kiếm và submit.
+     * Nếu query rỗng → browser validation (required) ngăn submit.
+     */
     public void search(String query) {
-        DriverManager.getDriver().findElement(txtSearch).clear();
-        DriverManager.getDriver().findElement(txtSearch).sendKeys(query);
-        DriverManager.getDriver().findElement(btnSearch).click();
-    }
-
-    /** Click vào kết quả đầu tiên trong danh sách. */
-    public void clickFirstResult() {
-        List<WebElement> results = DriverManager.getDriver().findElements(rowResults);
-        if (!results.isEmpty()) {
-            results.get(0).click();
+        WebElement input = DriverManager.getDriver().findElement(txtSearch);
+        input.clear();
+        if (!query.isEmpty()) {
+            input.sendKeys(query);
         }
+        DriverManager.getDriver().findElement(btnSearch).click();
     }
 
     // ----------------------------------------------------------------
     // Getters
     // ----------------------------------------------------------------
 
-    /** Đếm số kết quả tìm kiếm. */
-    public int getResultCount() {
-        return DriverManager.getDriver().findElements(rowResults).size();
+    /** Kiểm tra có kết quả tìm kiếm không (.warranty-results tồn tại). */
+    public boolean hasResults() {
+        return !DriverManager.getDriver().findElements(divResults).isEmpty();
     }
 
-    /** Lấy trạng thái bảo hành (ĐANG BẢO HÀNH / CHỜ KÍCH HOẠT). */
-    public String getWarrantyStatus() {
+    /** Đếm số nhóm đơn hàng trong kết quả. */
+    public int getResultGroupCount() {
+        return DriverManager.getDriver().findElements(rowOrderGroups).size();
+    }
+
+    /** Đếm số sản phẩm trong kết quả. */
+    public int getResultItemCount() {
+        return DriverManager.getDriver().findElements(rowResultItems).size();
+    }
+
+    /** Lấy mã đơn hàng đầu tiên trong kết quả. */
+    public String getFirstOrderCode() {
+        List<WebElement> codes = DriverManager.getDriver().findElements(lblOrderCode);
+        return codes.isEmpty() ? "" : codes.get(0).getText().trim();
+    }
+
+    /** Kiểm tra đang ở trang warranty không. */
+    public boolean isOnWarrantyPage() {
+        return DriverManager.getDriver().getCurrentUrl().contains("/warranty/");
+    }
+
+    /**
+     * Lấy validation message HTML5 của ô tìm kiếm (khi để trống).
+     * Browser sẽ hiển thị "Vui lòng điền vào trường này" khi field required bị trống.
+     */
+    public String getSearchValidationMessage() {
         try {
-            new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(5))
-                    .until(ExpectedConditions.visibilityOfElementLocated(lblStatus));
-            return DriverManager.getDriver().findElement(lblStatus).getText().trim();
+            WebElement input = DriverManager.getDriver().findElement(txtSearch);
+            return (String) ((org.openqa.selenium.JavascriptExecutor) DriverManager.getDriver())
+                    .executeScript("return arguments[0].validationMessage;", input);
         } catch (Exception e) {
             return "";
         }
-    }
-
-    /** Đếm số lịch sử bảo trì. */
-    public int getMaintenanceLogCount() {
-        return DriverManager.getDriver().findElements(rowTimeline).size();
-    }
-
-    /** Kiểm tra có hiển thị "Chưa có lịch sử bảo trì" không. */
-    public boolean isEmptyHistory() {
-        return !DriverManager.getDriver().findElements(lblEmptyHistory).isEmpty();
-    }
-
-    /** Kiểm tra đang ở trang lookup không. */
-    public boolean isOnLookupPage() {
-        return DriverManager.getDriver().getCurrentUrl().contains("/warranty/lookup/");
-    }
-
-    /** Kiểm tra đang ở trang detail không. */
-    public boolean isOnDetailPage() {
-        return DriverManager.getDriver().getCurrentUrl().contains("/warranty/detail/");
     }
 
     public String getCurrentUrl() {

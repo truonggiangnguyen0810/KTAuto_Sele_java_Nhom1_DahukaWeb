@@ -20,7 +20,7 @@ public class HomePage extends GeneralPage {
      */
     public void open() {
         WebDriver driver = DriverManager.getDriver();
-        driver.get(Constant.SHOP_URL);
+        driver.get(Constant.BASE_URL);
 
         // Bypass ngrok warning page nếu xuất hiện
         try {

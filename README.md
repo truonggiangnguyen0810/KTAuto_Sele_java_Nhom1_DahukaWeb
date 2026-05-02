@@ -8,12 +8,12 @@ Dự án kiểm thử tự động cho website **DAHUKA** — bán máy lọc n�
 
 | Công nghệ | Phiên bản |
 |---|---|
-| Java | 21 |
+| Java | 17 |
 | Selenium WebDriver | 4.20.0 |
-| TestNG | 7.10.0 |
+| TestNG | 7.11.0 |
 | ExtentReports | 5.1.1 |
 | Maven | 3.x |
-| ChromeDriver | tự động qua WebDriverManager |
+| ChromeDriver | tự động (Selenium Manager) |
 
 ---
 
@@ -23,121 +23,185 @@ Dự án kiểm thử tự động cho website **DAHUKA** — bán máy lọc n�
 dahukatest/
 ├── src/main/java/
 │   ├── common/
-│   │   ├── Constant.java           # URL, tài khoản test, dữ liệu dùng chung
+│   │   ├── Constant.java           # URL server, tài khoản test
 │   │   ├── DriverManager.java      # Quản lý WebDriver (ThreadLocal)
-│   │   └── Utilities.java          # Hàm tiện ích (random phone, random string...)
+│   │   └── Utilities.java          # Hàm tiện ích (random phone, email...)
 │   └── pageobjects/
 │       ├── GeneralPage.java        # Base page — header/nav/logout/toast
-│       ├── HomePage.java           # Trang chủ + bypass ngrok warning
+│       ├── HomePage.java           # Trang chủ
 │       ├── LoginPage.java          # /accounts/login/
-│       ├── RegisterPage.java       # /accounts/signup/
+│       ├── RegisterPage.java       # /account/signup/
+│       ├── ForgotPasswordPage.java # /account/public-change-password/
 │       ├── CatalogPage.java        # /catalog/
-│       ├── ProductDetailPage.java  # /product/<id>/
+│       ├── ProductDetailPage.java  # /product/<slug>/
 │       ├── ComparisonPage.java     # /comparison/
-│       ├── WarrantyPage.java       # /warranty/lookup/ và /warranty/detail/<serial>/
+│       ├── WarrantyPage.java       # /warranty/
 │       ├── CartPage.java           # /cart/
 │       ├── ProfilePage.java        # /account/profile/
 │       ├── ChangePasswordPage.java # /account/change-password/
-│       ├── AddressPage.java        # /account/addresses/ (list + add + edit + delete)
-│       └── OrderPage.java          # /account/orders/ (list + detail + cancel)
+│       ├── AddressPage.java        # /account/addresses/
+│       └── OrderPage.java          # /account/purchases/
 ├── src/test/java/testcases/
 │   ├── BaseTest.java               # Setup/teardown + ExtentReports
-│   ├── LoginTest.java              # TC01–TC05
-│   ├── RegisterTest.java           # TC06–TC10
-│   ├── CatalogTest.java            # TC11–TC14
-│   ├── WarrantyTest.java           # TC15–TC18
-│   ├── CartTest.java               # TC19–TC23
-│   ├── ProfileTest.java            # TC24–TC28
-│   ├── AddressTest.java            # TC29–TC33
-│   └── OrderTest.java              # TC34–TC37
+│   ├── LoginTest.java              # TC01–TC05 (5 TC)
+│   ├── RegisterTest.java           # TC06–TC10 (5 TC)
+│   ├── ForgotPasswordTest.java     # TC10–TC12 (5 TC)
+│   ├── CatalogProductTest.java     # PRO_LIST1–11 (11 TC)
+│   ├── DetailProduct.java          # PRO_DETAIL1–7 (7 TC)
+│   ├── ComparisonTest.java         # PRO_COM1–14 (14 TC)
+│   ├── WarrantyTest.java           # TC15–TC18 (4 TC)
+│   ├── CartTest.java               # CART001–040 (18 TC)
+│   ├── ProfileTest.java            # PRF001–016 (14 TC)
+│   ├── ChangePasswordTest.java     # CPW001–017 (12 TC)
+│   ├── AddressTest.java            # TC_DA001–021 (16 TC)
+│   └── OrderTest.java              # ORD001–021 (14 TC)
 ├── evidence/
-│   ├── html-reports/               # Báo cáo HTML (tự động tạo)
+│   ├── html-reports/               # Báo cáo HTML (tự động tạo theo timestamp)
 │   └── screenshots/                # Ảnh chụp màn hình (tự động tạo)
-├── testng.xml                      # Cấu hình 37 test cases
+├── testng.xml                      # Cấu hình 125 test cases
 └── pom.xml
 ```
 
 ---
 
-## Danh sách Test Cases
+## Danh sách Test Cases (125 TC)
 
-### Khách vãng lai (không cần đăng nhập)
+### Login (5 TC)
+| TC | Mô tả |
+|---|---|
+| TC01 | Đăng nhập thành công |
+| TC02 | Để trống số điện thoại |
+| TC03 | Để trống mật khẩu |
+| TC04 | Nhập sai mật khẩu |
+| TC05 | Tài khoản không tồn tại |
 
-| TC | Module | Mô tả |
-|---|---|---|
-| TC01 | Login | Đăng nhập thành công với tài khoản hợp lệ |
-| TC02 | Login | Để trống số điện thoại |
-| TC03 | Login | Để trống mật khẩu |
-| TC04 | Login | Nhập sai mật khẩu |
-| TC05 | Login | Tài khoản không tồn tại |
-| TC06 | Register | Đăng ký thành công với thông tin hợp lệ |
-| TC07 | Register | SĐT đã tồn tại trong hệ thống |
-| TC08 | Register | Mật khẩu và xác nhận không khớp |
-| TC09 | Register | Để trống các trường bắt buộc |
-| TC10 | Register | SĐT không hợp lệ (quá ngắn) |
-| TC11 | Catalog | Trang danh sách sản phẩm load thành công |
-| TC12 | Catalog | Click "Tìm hiểu thêm" → chuyển sang trang chi tiết |
-| TC13 | Catalog | Thêm 2 sản phẩm vào so sánh → thanh compare bar hiển thị |
-| TC14 | Catalog | URL trang catalog đúng định dạng |
-| TC15 | Warranty | Trang tra cứu bảo hành load thành công |
-| TC16 | Warranty | Tra cứu với serial hợp lệ → có kết quả |
-| TC17 | Warranty | Tra cứu với serial không tồn tại → không có kết quả |
-| TC18 | Warranty | Tra cứu với ô trống → ở lại trang lookup |
+### Register (5 TC)
+| TC | Mô tả |
+|---|---|
+| TC06 | Đăng ký thành công |
+| TC07 | SĐT đã tồn tại |
+| TC08 | Mật khẩu và xác nhận không khớp |
+| TC09 | Để trống các trường bắt buộc |
+| TC10 | SĐT không hợp lệ |
 
-### Khách hàng đã đăng nhập
+### Forgot Password (5 TC)
+| TC | Mô tả |
+|---|---|
+| TC10 | Đổi mật khẩu thành công |
+| TC_AUTH016 | SĐT không tồn tại |
+| TC11 | Để trống SĐT |
+| TC11 | SĐT sai định dạng |
+| TC12 | Đặt lại mật khẩu → redirect về login |
 
-| TC | Module | Mô tả |
-|---|---|---|
-| TC19 | Cart | Truy cập giỏ hàng khi chưa đăng nhập → redirect về login |
-| TC20 | Cart | Truy cập giỏ hàng sau khi đăng nhập |
-| TC21 | Cart | Giỏ hàng trống hiển thị thông báo phù hợp |
-| TC22 | Cart | Tăng số lượng sản phẩm → tổng tiền thay đổi |
-| TC23 | Cart | Click "Tiến hành thanh toán" → chuyển sang màn hình order |
-| TC24 | Profile | Trang profile load thành công sau khi đăng nhập |
-| TC25 | Profile | Cập nhật họ tên thành công |
-| TC26 | Profile | Điều hướng sang trang đổi mật khẩu |
-| TC27 | ChangePassword | Đổi mật khẩu với mật khẩu cũ sai → hiển thị lỗi |
-| TC28 | ChangePassword | Đổi mật khẩu với confirm không khớp → hiển thị lỗi |
-| TC29 | Address | Trang danh sách địa chỉ load thành công |
-| TC30 | Address | Mở form thêm địa chỉ mới |
-| TC31 | Address | Thêm địa chỉ với trường bắt buộc để trống → hiển thị lỗi |
-| TC32 | Address | Mở form sửa địa chỉ đầu tiên |
-| TC33 | Address | Xóa địa chỉ đầu tiên → số lượng giảm đi 1 |
-| TC34 | Order | Trang danh sách đơn hàng load thành công |
-| TC35 | Order | Xem chi tiết đơn hàng đầu tiên |
-| TC36 | Order | Mở trang hủy đơn hàng |
-| TC37 | Order | Hủy đơn hàng với lý do hợp lệ |
+### Catalog (11 TC)
+| TC | Mô tả |
+|---|---|
+| PRO_LIST1 | Trang catalog hiển thị danh sách sản phẩm |
+| PRO_LIST2 | Lọc theo số lõi lọc |
+| PRO_LIST3 | Lọc theo khoảng giá |
+| PRO_LIST4 | Kết hợp lọc lõi + giá |
+| PRO_LIST5 | Sắp xếp mới nhất |
+| PRO_LIST6 | Sắp xếp cũ nhất |
+| PRO_LIST7 | Click "Tìm hiểu thêm" → trang chi tiết |
+| PRO_LIST8 | Phân trang |
+| PRO_LIST9 | Lọc không có kết quả |
+| PRO_LIST10 | Click nút giỏ hàng → toast thông báo |
+| PRO_LIST11 | Click tìm kiếm → popup giữa màn hình |
+
+### Product Detail (7 TC)
+| TC | Mô tả |
+|---|---|
+| PRO_DETAIL1 | Breadcrumb và tên SP khớp nhau |
+| PRO_DETAIL2 | Thông tin đầy đủ (tên, SKU, mô tả, giá) |
+| PRO_DETAIL3 | Click thumbnail → ảnh chính thay đổi |
+| PRO_DETAIL4 | Thêm vào giỏ hàng → toast thông báo |
+| PRO_DETAIL5 | Mua ngay → giỏ hàng tăng đúng 1 |
+| PRO_DETAIL6 | Tab Thông số hiển thị đầy đủ |
+| PRO_DETAIL7 | Chuyển tab Tính năng / Mô tả chi tiết |
+
+### Comparison (14 TC)
+| TC | Mô tả |
+|---|---|
+| PRO_COM1–14 | Thêm SP, cảnh báo trùng, tối đa 3 SP, xóa, điều hướng, bảng thông số... |
+
+### Warranty (4 TC)
+| TC | Mô tả |
+|---|---|
+| TC15 | Trang tra cứu load thành công |
+| TC16 | Tra cứu mã đơn hàng hợp lệ → có kết quả |
+| TC17 | Tra cứu mã không tồn tại → không có kết quả |
+| TC18 | Để trống → browser validation |
+
+### Cart (18 TC)
+| TC | Mô tả |
+|---|---|
+| CART001–040 | Giỏ trống, thêm SP, tăng/giảm SL, xóa, checkout, cọc, QR... |
+
+### Profile (14 TC)
+| TC | Mô tả |
+|---|---|
+| PRF001 | Trang profile load sau đăng nhập |
+| PRF002 | Truy cập khi chưa đăng nhập → redirect |
+| PRF004–016 | Cập nhật tên, email, SĐT, giới tính, ngày sinh, điều hướng đổi mật khẩu... |
+
+### Change Password (12 TC)
+| TC | Mô tả |
+|---|---|
+| CPW001–003 | Đổi mật khẩu thành công, đăng nhập mật khẩu mới, mật khẩu cũ không còn hợp lệ |
+| CPW004–011 | Sai mật khẩu cũ, không khớp, để trống, trùng cũ, quá ngắn... |
+| CPW017 | Session còn hiệu lực sau khi đổi |
+
+### Address (16 TC)
+| TC | Mô tả |
+|---|---|
+| TC_DA001–021 | Xem danh sách, mở form, validation từng trường, thêm/sửa/xóa địa chỉ... |
+
+### Order (14 TC)
+| TC | Mô tả |
+|---|---|
+| ORD001–012 | Xem danh sách, phân trang, không đăng nhập, chi tiết, 404... |
+| ORD014 | Hủy đơn với lý do |
+| ORD021 | Mua lại đơn đã hoàn thành |
 
 ---
 
 ## Cấu hình trước khi chạy
 
-Mở `src/main/java/common/Constant.java` và kiểm tra các giá trị:
+Mở `src/main/java/common/Constant.java` và cập nhật:
 
 ```java
-public static final String SHOP_URL = "https://your-ngrok-url.ngrok-free.dev";
-public static final String USERNAME  = "0xxxxxxxxx";   // Số điện thoại tài khoản test
-public static final String PASSWORD  = "xxxxxxxxxx";   // Mật khẩu tài khoản test
+// URL server Django (localhost hoặc ngrok)
+public static final String BASE_URL = "http://127.0.0.1:8000";
+
+// Tài khoản chính — dùng cho hầu hết các TC
+public static final String USERNAME = "0xxxxxxxxx";
+public static final String PASSWORD = "xxxxxxxxxx";
+
+// Tài khoản phụ — dùng cho TC cần 2 tài khoản (ORD-011)
+public static final String USERNAME2 = "0xxxxxxxxx";
+public static final String PASSWORD2 = "xxxxxxxxxx";
 ```
 
-> **Lưu ý:** Nếu dùng ngrok, URL thay đổi mỗi lần khởi động server. Cập nhật `SHOP_URL` trước mỗi lần chạy.
+> **Lưu ý nếu dùng ngrok:** URL thay đổi mỗi lần khởi động. Cập nhật `SHOP_URL` trước mỗi lần chạy.
 
 ---
 
 ## Cách chạy
 
 ```bash
-# Chạy toàn bộ suite (37 TC)
+# Chạy toàn bộ suite (125 TC)
 mvn clean test
 
 # Chạy một test class
 mvn clean test -Dtest=LoginTest
+mvn clean test -Dtest=OrderTest
 
-# Chạy một test case cụ thể
+# Chạy một TC cụ thể
 mvn clean test -Dtest=LoginTest#TC01_LoginSuccess
+mvn clean test -Dtest=OrderTest#ORD001_ViewOrderListWithOrders
 
 # Chạy nhiều class cùng lúc
-mvn clean test -Dtest="LoginTest,RegisterTest,CatalogTest"
+mvn clean test -Dtest="LoginTest,RegisterTest,ProfileTest"
 ```
 
 ---
@@ -150,243 +214,44 @@ Sau khi chạy xong, báo cáo HTML được tạo tự động tại:
 evidence/html-reports/TestReport_yyyyMMdd_HHmmss.html
 ```
 
-Mở file đó bằng trình duyệt để xem kết quả từng TC kèm ảnh chụp màn hình.
+Maven tự động mở file mới nhất sau khi test xong (Windows).
+
+**Nội dung báo cáo:**
+- Dashboard: tổng quan PASS/FAIL/SKIP
+- Tab TEST: từng TC với tên dễ đọc, phân nhóm theo module (category)
+- Mỗi TC FAIL: hiển thị URL tại thời điểm fail + stack trace + ảnh chụp màn hình
+- Mỗi TC PASS: ảnh chụp màn hình trạng thái cuối
 
 ---
 
-## Hướng dẫn phát triển thêm Test Cases
+## Lưu ý quan trọng khi chạy
 
-### 1. Thêm test case vào module đã có
-
-Ví dụ thêm TC mới vào `LoginTest.java`:
-
-```java
-@Test
-public void TC06_LoginWithSpecialCharacters() {
-    LoginPage loginPage = openLoginPage();
-    loginPage.login("0123!@#$%", "password");
-
-    String errorMsg = loginPage.getErrorMessage();
-    Assert.assertFalse(errorMsg.isEmpty(),
-            "Phải hiển thị lỗi khi SĐT chứa ký tự đặc biệt.");
-}
-```
-
-Sau đó thêm vào `testng.xml`:
-
-```xml
-<test name="TC06_LoginWithSpecialCharacters" preserve-order="true">
-    <classes><class name="testcases.LoginTest">
-        <methods><include name="TC06_LoginWithSpecialCharacters"/></methods>
-    </class></classes>
-</test>
-```
+| Module | Điều kiện tiên quyết |
+|---|---|
+| CartTest (CART022+) | Cần có sản phẩm trong giỏ hàng |
+| AddressTest (TC_DA016+) | Cần có ít nhất 1 địa chỉ trong tài khoản |
+| OrderTest (ORD008+) | Cần có đơn hàng trong tài khoản |
+| OrderTest (ORD014) | Cần có đơn ở trạng thái `pending` hoặc `processing` |
+| OrderTest (ORD010, ORD021) | Cần có đơn ở trạng thái `completed` |
+| OrderTest (ORD011) | Tài khoản phụ (`USERNAME2`) cần có đơn hàng |
+| ChangePasswordTest (CPW001–003, CPW017) | Chạy tuần tự — tự đổi lại mật khẩu sau khi test |
 
 ---
 
-### 2. Thêm locator mới vào Page Object
+## Cấu trúc URL thực tế (Django backend)
 
-Khi website thay đổi HTML hoặc cần tương tác với element mới, chỉnh sửa file Page Object tương ứng.
-
-**Ví dụ** — thêm locator nút "Mua lại" vào `OrderPage.java`:
-
-```java
-// Thêm vào phần Locators
-private final By btnReorder = By.cssSelector(".order-actions a:first-child");
-
-// Thêm vào phần Actions
-public void reorderFirst() {
-    List<WebElement> orders = DriverManager.getDriver().findElements(rowOrders);
-    if (!orders.isEmpty()) {
-        orders.get(0).findElement(btnReorder).click();
-    }
-}
-```
-
-**Các loại locator thường dùng:**
-
-| Loại | Ví dụ | Khi nào dùng |
-|---|---|---|
-| `By.id` | `By.id("id_username")` | Element có `id` duy nhất — ưu tiên dùng |
-| `By.cssSelector` | `By.cssSelector(".btn-submit")` | Dùng class, attribute, cấu trúc DOM |
-| `By.xpath` | `By.xpath("//button[text()='Lưu']")` | Khi cần tìm theo text hoặc quan hệ cha-con phức tạp |
-| `By.name` | `By.name("username")` | Element có attribute `name` |
-| `By.linkText` | `By.linkText("Đăng nhập")` | Link có text chính xác |
-
----
-
-### 3. Tạo Page Object mới cho trang mới
-
-**Bước 1** — Tạo file `src/main/java/pageobjects/TenTrangPage.java`:
-
-```java
-package pageobjects;
-
-import common.Constant;
-import common.DriverManager;
-import org.openqa.selenium.By;
-
-public class TenTrangPage extends GeneralPage {
-
-    // 1. Khai báo locators
-    private final By txtInput = By.id("id_input");
-    private final By btnSubmit = By.cssSelector("button[type='submit']");
-    private final By lblError = By.cssSelector(".error-message");
-
-    // 2. Navigation — mở trang trực tiếp
-    public void open() {
-        DriverManager.getDriver().get(Constant.SHOP_URL + "/duong-dan-trang/");
-    }
-
-    // 3. Actions — thao tác với trang
-    public void submitForm(String value) {
-        DriverManager.getDriver().findElement(txtInput).sendKeys(value);
-        DriverManager.getDriver().findElement(btnSubmit).click();
-    }
-
-    // 4. Getters — lấy thông tin từ trang
-    public String getErrorMessage() {
-        return DriverManager.getDriver().findElement(lblError).getText().trim();
-    }
-
-    // 5. Kiểm tra URL
-    public boolean isOnPage() {
-        return DriverManager.getDriver().getCurrentUrl().contains("/duong-dan-trang/");
-    }
-
-    public String getCurrentUrl() {
-        return DriverManager.getDriver().getCurrentUrl();
-    }
-}
-```
-
-**Bước 2** — Tạo file `src/test/java/testcases/TenTrangTest.java`:
-
-```java
-package testcases;
-
-import org.testng.Assert;
-import org.testng.annotations.Test;
-import pageobjects.HomePage;
-import pageobjects.TenTrangPage;
-
-public class TenTrangTest extends BaseTest {
-
-    @Test
-    public void TC_XX_TenTestCase() {
-        // 1. Chuẩn bị — mở trang
-        TenTrangPage page = new TenTrangPage();
-        page.open();
-
-        // 2. Thực hiện hành động
-        page.submitForm("giá trị test");
-
-        // 3. Kiểm tra kết quả
-        Assert.assertTrue(page.isOnPage(), "Mô tả lỗi nếu fail.");
-    }
-}
-```
-
-**Bước 3** — Thêm vào `testng.xml`:
-
-```xml
-<test name="TC_XX_TenTestCase" preserve-order="true">
-    <classes><class name="testcases.TenTrangTest">
-        <methods><include name="TC_XX_TenTestCase"/></methods>
-    </class></classes>
-</test>
-```
-
----
-
-### 4. Xử lý chờ element (Explicit Wait)
-
-Tránh dùng `sleep()` cứng. Dùng `WebDriverWait` để chờ element xuất hiện:
-
-```java
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-import java.time.Duration;
-
-// Chờ element hiển thị tối đa 5 giây
-new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(5))
-        .until(ExpectedConditions.visibilityOfElementLocated(By.id("id_element")));
-
-// Chờ URL chứa chuỗi
-new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(10))
-        .until(ExpectedConditions.urlContains("/account/"));
-
-// Chờ element có thể click
-new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(5))
-        .until(ExpectedConditions.elementToBeClickable(By.cssSelector(".btn-submit")));
-```
-
----
-
-### 5. Sử dụng dữ liệu động
-
-Khi cần dữ liệu không trùng lặp giữa các lần chạy, dùng `Utilities`:
-
-```java
-import common.Utilities;
-
-// Sinh SĐT ngẫu nhiên 10 số
-String phone = Utilities.generateRandomPhone();  // VD: 0934521876
-
-// Sinh chuỗi ngẫu nhiên
-String suffix = Utilities.generateRandomString(6);  // VD: a3f9k2
-
-// Sinh email ngẫu nhiên
-String email = Utilities.generateRandomEmail();  // VD: testuser_a3f9k2@example.com
-```
-
----
-
-### 6. Cập nhật locator khi website thay đổi HTML
-
-Khi chạy test bị lỗi `NoSuchElementException`, cần kiểm tra lại locator:
-
-1. Mở trang web trong Chrome
-2. Nhấn **F12** → tab **Elements**
-3. Nhấn **Ctrl+F** trong DevTools, tìm kiếm element
-4. Copy selector mới và cập nhật vào Page Object tương ứng
-
-**Ví dụ** — nếu nút login đổi từ `class="btn-minimal"` sang `class="btn-login"`:
-
-```java
-// Cũ
-private final By btnLogin = By.cssSelector("button[type='submit'].btn-minimal");
-
-// Mới
-private final By btnLogin = By.cssSelector("button[type='submit'].btn-login");
-```
-
----
-
-### 7. Cấu trúc Assert chuẩn
-
-```java
-// Kiểm tra điều kiện đúng
-Assert.assertTrue(condition, "Mô tả lỗi nếu fail");
-
-// Kiểm tra điều kiện sai
-Assert.assertFalse(condition, "Mô tả lỗi nếu fail");
-
-// Kiểm tra bằng nhau
-Assert.assertEquals(actual, expected, "Mô tả lỗi nếu fail");
-
-// Kiểm tra không bằng nhau
-Assert.assertNotEquals(actual, unexpected, "Mô tả lỗi nếu fail");
-
-// Kiểm tra không null/rỗng
-Assert.assertFalse(text.isEmpty(), "Text không được rỗng. Actual: " + text);
-```
-
----
-
-## Lưu ý quan trọng
-
-- **TC22, TC23** (Cart) yêu cầu có sản phẩm trong giỏ hàng trước khi chạy — thêm thủ công hoặc viết thêm helper method.
-- **TC32, TC33** (Address) yêu cầu có ít nhất 1 địa chỉ trong tài khoản.
-- **TC35, TC36, TC37** (Order) yêu cầu có đơn hàng trong tài khoản, TC36–37 yêu cầu đơn ở trạng thái `pending` hoặc `processing`.
-- **TC27** (ChangePassword) — **không** đổi mật khẩu thật vì sẽ ảnh hưởng các TC khác. TC này chỉ test trường hợp nhập sai mật khẩu cũ.
+| Trang | URL |
+|---|---|
+| Đăng nhập | `/accounts/login/` |
+| Đăng ký | `/account/signup/` |
+| Đổi mật khẩu (public) | `/account/public-change-password/` |
+| Catalog | `/catalog/` |
+| Chi tiết sản phẩm | `/product/<slug>/` |
+| So sánh | `/comparison/` |
+| Bảo hành | `/warranty/` |
+| Giỏ hàng | `/cart/` |
+| Profile | `/account/profile/` |
+| Đổi mật khẩu (đã đăng nhập) | `/account/change-password/` |
+| Sổ địa chỉ | `/account/addresses/` |
+| Quản lý đơn hàng | `/account/purchases/` |
+| Chi tiết đơn hàng | `/account/purchases/<id>/` |

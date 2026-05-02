@@ -34,7 +34,7 @@ public class ComparisonPage extends GeneralPage {
     private final By addProductSlots     = By.cssSelector(".fa-plus-circle");
 
     public void open() {
-        DriverManager.getDriver().get(Constant.SHOP_URL + "comparison/");
+        DriverManager.getDriver().get(Constant.BASE_URL + "comparison/");
     }
 
     public CatalogPage clickContinueShopping() {

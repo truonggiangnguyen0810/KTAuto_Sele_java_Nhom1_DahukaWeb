@@ -1,1 +1,22 @@
+# Maven build output
 target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Evidence — sinh ra khi chạy test, không cần track
+evidence/html-reports/*.html
+evidence/screenshots/*.png
+
+# Giữ lại placeholder để git track thư mục
+!evidence/html-reports/.gitkeep
+!evidence/screenshots/.gitkeep
+
+# File test case Excel/CSV — quản lý riêng
+*.xlsx
+*.csv
+
+# OS
+.DS_Store
+Thumbs.db

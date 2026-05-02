@@ -9,15 +9,20 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 
 /**
- * ChangePasswordPage — trang đổi mật khẩu (/account/change-password/).
+ * ChangePasswordPage — trang đổi mật khẩu (đã đăng nhập).
  *
- * Locators từ change_password.html:
- *   - #id_old_password → Mật khẩu cũ
- *   - #id_new_password → Mật khẩu mới
+ * URL: /account/change-password/
+ * Template: registration/password_change_form.html
+ * Form: PasswordChangeForm (core/forms.py)
+ *
+ * Locators:
+ *   - #id_old_password     → Mật khẩu cũ
+ *   - #id_new_password     → Mật khẩu mới
  *   - #id_confirm_password → Xác nhận mật khẩu
  *   - button.account-btn-dark[type='submit'] → nút "Lưu"
- *   - .errorlist → thông báo lỗi
- *   - a[href*='profile'] → link "×" đóng (quay về profile)
+ *   - .errorlist           → thông báo lỗi từng field
+ *   - .errorlist (non_field_errors) → lỗi chung (mật khẩu không khớp)
+ *   - a[href*='profile_view'] → link "×" quay về profile
  */
 public class ChangePasswordPage extends GeneralPage {
 
@@ -37,14 +42,14 @@ public class ChangePasswordPage extends GeneralPage {
 
     /** Mở trang đổi mật khẩu trực tiếp. */
     public void open() {
-        DriverManager.getDriver().get(Constant.SHOP_URL + "account/change-password/");
+        DriverManager.getDriver().get(Constant.BASE_URL + "/account/change-password/");
     }
 
     // ----------------------------------------------------------------
     // Actions
     // ----------------------------------------------------------------
 
-    /** Đổi mật khẩu. */
+    /** Điền form và submit. */
     public void changePassword(String oldPassword, String newPassword, String confirmPassword) {
         DriverManager.getDriver().findElement(txtOldPassword).clear();
         DriverManager.getDriver().findElement(txtOldPassword).sendKeys(oldPassword);

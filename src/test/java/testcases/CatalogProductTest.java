@@ -262,7 +262,6 @@ public class CatalogProductTest extends BaseTest {
                 if (!num.isEmpty()) year = Integer.parseInt(num);
             }
             years.add(year);
-            System.out.println("[PRO_LIST5] SP '" + names.get(i) + "' → năm ra mắt = " + yearStr + " (" + year + ")");
         }
 
         Assert.assertTrue(years.size() >= 2,
@@ -274,7 +273,6 @@ public class CatalogProductTest extends BaseTest {
                     "Sort 'Moi nhat' that bai: SP thu " + i + " (" + names.get(i) + ", nam=" + years.get(i)
                             + ") phai >= SP thu " + (i + 1) + " (" + names.get(i + 1) + ", nam=" + years.get(i + 1) + ").");
         }
-        System.out.println("[PRO_LIST5] Step 4: Nam giam dan: " + years + " -> PASSED");
     }
 
     // ==================== PRO_LIST6 ====================
@@ -290,7 +288,6 @@ public class CatalogProductTest extends BaseTest {
         // Step 2: Bam sort "Cu nhat" va cho he thong load
         catalogPage.sortByOldest();
         sleep(1000);
-        System.out.println("[PRO_LIST6] Step 2: Bam sort 'Cu nhat' OK");
 
         // Step 3: Thu thap nam ra mat cua tat ca SP trang 1 tu trang chi tiet
         List<String> urls = catalogPage.getProductDetailUrls();
@@ -307,7 +304,6 @@ public class CatalogProductTest extends BaseTest {
                 if (!num.isEmpty()) year = Integer.parseInt(num);
             }
             years.add(year);
-            System.out.println("[PRO_LIST6] SP '" + names.get(i) + "' → năm ra mắt = " + yearStr + " (" + year + ")");
         }
 
         Assert.assertTrue(years.size() >= 2,
@@ -319,7 +315,6 @@ public class CatalogProductTest extends BaseTest {
                     "Sort 'Cu nhat' that bai: SP thu " + i + " (" + names.get(i) + ", nam=" + years.get(i)
                             + ") phai <= SP thu " + (i + 1) + " (" + names.get(i + 1) + ", nam=" + years.get(i + 1) + ").");
         }
-        System.out.println("[PRO_LIST6] Step 4: Nam tang dan: " + years + " -> PASSED");
     }
 
     // ==================== PRO_LIST7 ====================
@@ -442,17 +437,14 @@ public class CatalogProductTest extends BaseTest {
         String expectedName = catalogPage.getProductName(0);
         Assert.assertFalse(expectedName.isEmpty(),
                 "Ten san pham dau tien khong duoc rong.");
-        System.out.println("[PRO_LIST10] Step 2: Ten SP = \"" + expectedName + "\"");
 
         Assert.assertTrue(catalogPage.hasCartButton(0),
                 "SP dau tien phai co nut gio hang.");
         catalogPage.addToCart(0);
-        System.out.println("[PRO_LIST10] Step 3: Bam nut gio hang OK");
 
         String toast = catalogPage.getToastMessage();
         Assert.assertEquals(toast, "Đã thêm " + expectedName + " vào giỏ hàng",
                 "Toast phai bang 'Đã thêm " + expectedName + " vào giỏ hàng'. Thực tế: '" + toast + "'");
-        System.out.println("[PRO_LIST10] Step 4: Toast = \"" + toast + "\" -> PASSED");
     }
 
     // ==================== PRO_LIST11 ====================
@@ -462,12 +454,10 @@ public class CatalogProductTest extends BaseTest {
         CatalogPage catalogPage = openCatalog();
 
         catalogPage.clickSearchToggle();
-        System.out.println("[PRO_LIST11] Step 2: Click search toggle OK");
 
         boolean found = catalogPage.waitForCenteredPopup(3);
         Assert.assertTrue(found,
                 "Khong tim thay popup nao hien thi giua man hinh trong 3 giay sau khi click search.");
-        System.out.println("[PRO_LIST11] Step 3: Popup phat hien = " + catalogPage.getCenteredPopupInfo() + " -> PASSED");
     }
 
 }

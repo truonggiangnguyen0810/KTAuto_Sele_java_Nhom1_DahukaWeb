@@ -65,14 +65,14 @@ public class CatalogPage extends GeneralPage {
     // Navigation
     // ----------------------------------------------------------------
 
-    /** Mở trang catalog trực tiếp. */
+    /** Mở trang catalog trực tiếp. URL: /catalog/ */
     public void open() {
-        DriverManager.getDriver().get(Constant.SHOP_URL + "catalog/");
+        DriverManager.getDriver().get(Constant.BASE_URL + "/catalog/");
     }
 
     /** Mở catalog với filter category. */
     public void openWithCategory(String categoryId) {
-        DriverManager.getDriver().get(Constant.SHOP_URL + "catalog/?category=" + categoryId);
+        DriverManager.getDriver().get(Constant.BASE_URL + "/catalog/?category=" + categoryId);
     }
 
     // ----------------------------------------------------------------

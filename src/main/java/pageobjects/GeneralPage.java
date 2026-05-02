@@ -23,7 +23,7 @@ public class GeneralPage {
     private final By btnUserToggle    = By.id("siteUserToggle");
     private final By lnkProfile       = By.cssSelector("a[href*='profile']");
     private final By lnkAddressBook   = By.cssSelector("a[href*='address']");
-    private final By lnkOrders        = By.cssSelector(".site-user-menu a[href*='order']");
+    private final By lnkOrders        = By.cssSelector(".site-user-menu a[href*='purchases']");
     private final By formLogout       = By.id("logout-form");
     private final By lnkLogin         = By.cssSelector(".site-user-menu a[href*='login']");
     private final By lnkRegister      = By.cssSelector("a[href*='signup']");
