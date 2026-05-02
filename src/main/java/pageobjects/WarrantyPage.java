@@ -49,12 +49,12 @@ public class WarrantyPage extends GeneralPage {
 
     /** Mở trang tra cứu bảo hành. */
     public void open() {
-        DriverManager.getDriver().get(Constant.SHOP_URL + "/warranty/lookup/");
+        DriverManager.getDriver().get(Constant.SHOP_URL + "warranty/lookup/");
     }
 
     /** Mở trang kết quả bảo hành theo serial. */
     public void openDetail(String serial) {
-        DriverManager.getDriver().get(Constant.SHOP_URL + "/warranty/detail/" + serial + "/");
+        DriverManager.getDriver().get(Constant.SHOP_URL + "warranty/detail/" + serial + "/");
     }
 
     // ----------------------------------------------------------------

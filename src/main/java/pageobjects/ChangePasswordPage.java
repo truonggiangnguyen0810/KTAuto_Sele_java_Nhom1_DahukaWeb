@@ -37,7 +37,7 @@ public class ChangePasswordPage extends GeneralPage {
 
     /** Mở trang đổi mật khẩu trực tiếp. */
     public void open() {
-        DriverManager.getDriver().get(Constant.SHOP_URL + "/account/change-password/");
+        DriverManager.getDriver().get(Constant.SHOP_URL + "account/change-password/");
     }
 
     // ----------------------------------------------------------------

@@ -68,7 +68,7 @@ public class AddressPage extends GeneralPage {
 
     /** Mở trang danh sách địa chỉ. */
     public void open() {
-        DriverManager.getDriver().get(Constant.SHOP_URL + "/account/addresses/");
+        DriverManager.getDriver().get(Constant.SHOP_URL + "account/addresses/");
     }
 
     // ----------------------------------------------------------------
@@ -118,6 +118,94 @@ public class AddressPage extends GeneralPage {
         DriverManager.getDriver().findElement(btnSubmit).click();
     }
 
+    /** Dien tung truong rieng biet (de test validation). */
+    public void fillPhone(String phone) {
+        try {
+            new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(5))
+                    .until(ExpectedConditions.visibilityOfElementLocated(txtPhone));
+            WebElement phoneInput = DriverManager.getDriver().findElement(txtPhone);
+            phoneInput.clear();
+            phoneInput.sendKeys(phone);
+        } catch (Exception e) {
+            System.out.println("Loi khi dien So dien thoai: " + e.getMessage());
+        }
+    }
+
+    public void fillFullName(String fullName) {
+        try {
+            new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(5))
+                    .until(ExpectedConditions.visibilityOfElementLocated(txtFullName));
+            WebElement nameInput = DriverManager.getDriver().findElement(txtFullName);
+            nameInput.clear();
+            if (!fullName.isEmpty()) {
+                nameInput.sendKeys(fullName);
+            }
+        } catch (Exception e) {
+            System.out.println("Loi khi dien Ho ten: " + e.getMessage());
+        }
+    }
+
+    public void selectProvince(String province) {
+        try {
+            new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(5))
+                    .until(ExpectedConditions.visibilityOfElementLocated(txtProvince));
+            WebElement provinceSelect = DriverManager.getDriver().findElement(txtProvince);
+            org.openqa.selenium.support.ui.Select select = new org.openqa.selenium.support.ui.Select(provinceSelect);
+            select.selectByVisibleText(province);
+            sleep(1000); // Doi load district
+        } catch (Exception e) {
+            System.out.println("Loi khi chon Tinh/Thanh pho: " + e.getMessage());
+        }
+    }
+
+    public void selectDistrict(String district) {
+        try {
+            new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(5))
+                    .until(ExpectedConditions.visibilityOfElementLocated(txtDistrict));
+            WebElement districtSelect = DriverManager.getDriver().findElement(txtDistrict);
+            org.openqa.selenium.support.ui.Select select = new org.openqa.selenium.support.ui.Select(districtSelect);
+            select.selectByVisibleText(district);
+            sleep(1000); // Doi load ward
+        } catch (Exception e) {
+            System.out.println("Loi khi chon Quan/Huyen: " + e.getMessage());
+        }
+    }
+
+    public void selectWard(String ward) {
+        try {
+            new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(5))
+                    .until(ExpectedConditions.visibilityOfElementLocated(txtWard));
+            WebElement wardSelect = DriverManager.getDriver().findElement(txtWard);
+            org.openqa.selenium.support.ui.Select select = new org.openqa.selenium.support.ui.Select(wardSelect);
+            select.selectByVisibleText(ward);
+            sleep(500);
+        } catch (Exception e) {
+            System.out.println("Loi khi chon Phuong/Xa: " + e.getMessage());
+        }
+    }
+
+    public void fillAddressDetail(String addressDetail) {
+        try {
+            new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(5))
+                    .until(ExpectedConditions.visibilityOfElementLocated(txtAddressDetail));
+            WebElement detailInput = DriverManager.getDriver().findElement(txtAddressDetail);
+            detailInput.clear();
+            detailInput.sendKeys(addressDetail);
+        } catch (Exception e) {
+            System.out.println("Loi khi dien Dia chi chi tiet: " + e.getMessage());
+        }
+    }
+
+    public void clickSubmit() {
+        try {
+            new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(5))
+                    .until(ExpectedConditions.elementToBeClickable(btnSubmit));
+            DriverManager.getDriver().findElement(btnSubmit).click();
+        } catch (Exception e) {
+            System.out.println("Loi khi click nut Xac nhan: " + e.getMessage());
+        }
+    }
+
     // ----------------------------------------------------------------
     // Actions — Trang xác nhận xóa
     // ----------------------------------------------------------------
@@ -152,6 +240,19 @@ public class AddressPage extends GeneralPage {
             new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(5))
                     .until(ExpectedConditions.visibilityOfElementLocated(lblErrors));
             return DriverManager.getDriver().findElement(lblErrors).getText().trim();
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    /** Lay validation message cua truong Ho ten (HTML5 validation). */
+    public String getFullNameValidationMessage() {
+        try {
+            WebElement fullNameInput = DriverManager.getDriver().findElement(txtFullName);
+            // Lay validation message tu HTML5 (neu co)
+            String validationMsg = (String) ((org.openqa.selenium.JavascriptExecutor) DriverManager.getDriver())
+                    .executeScript("return arguments[0].validationMessage;", fullNameInput);
+            return validationMsg != null ? validationMsg.trim() : "";
         } catch (Exception e) {
             return "";
         }

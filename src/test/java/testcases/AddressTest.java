@@ -105,4 +105,138 @@ public class AddressTest extends BaseTest {
         Assert.assertEquals(countAfter, countBefore - 1,
                 "Số địa chỉ phải giảm đi 1 sau khi xóa.");
     }
+
+    @Test
+    public void TC34_AddAddressWithEmptyFullName() {
+        System.out.println("=================================================");
+        System.out.println("TC34: BAT DAU TEST - THEM DIA CHI THIEU HO TEN");
+        System.out.println("=================================================");
+        
+        // 1. Dang nhap va mo trang dia chi
+        AddressPage addressPage = loginAndOpenAddress();
+        sleep(2000);
+        System.out.println("TC34: [1] Da dang nhap va mo trang dia chi");
+        
+        // Dem so dia chi truoc khi them
+        int countBefore = addressPage.getAddressCount();
+        System.out.println("TC34: [2] So dia chi hien tai: " + countBefore);
+        
+        // 2. Mo popup them dia chi moi
+        System.out.println("TC34: [3] Click nut 'Them dia chi'...");
+        addressPage.clickAddNew();
+        sleep(3000); // Doi popup hien thi
+        System.out.println("TC34: [4] Popup da mo, bat dau dien form...");
+        
+        // 3. Dien FULL thong tin, TRU HO TEN
+        String phone = "0823343533";
+        String fullName = "";  // BO TRONG HO TEN
+        String province = "Hà Giang";
+        String district = "Thành phố Hà Giang";
+        String ward = "Phường Trần Phú";
+        String addressDetail = "156jgndn";
+        
+        System.out.println("TC34: [5] Bat dau dien tung truong:");
+        
+        // Dien So dien thoai
+        System.out.println("TC34:     - Dang dien So dien thoai: " + phone);
+        addressPage.fillPhone(phone);
+        sleep(500);
+        System.out.println("TC34:     - Da dien So dien thoai");
+        
+        // BO TRONG Ho ten
+        System.out.println("TC34:     - BO TRONG Ho ten (de test validation)");
+        addressPage.fillFullName(fullName);
+        sleep(500);
+        System.out.println("TC34:     - Da bo trong Ho ten");
+        
+        // Chon Tinh/Thanh pho
+        System.out.println("TC34:     - Dang chon Tinh/Thanh pho: " + province);
+        addressPage.selectProvince(province);
+        sleep(1500); // Doi load district
+        System.out.println("TC34:     - Da chon Tinh/Thanh pho");
+        
+        // Chon Quan/Huyen
+        System.out.println("TC34:     - Dang chon Quan/Huyen: " + district);
+        addressPage.selectDistrict(district);
+        sleep(1500); // Doi load ward
+        System.out.println("TC34:     - Da chon Quan/Huyen");
+        
+        // Chon Phuong/Xa
+        System.out.println("TC34:     - Dang chon Phuong/Xa: " + ward);
+        addressPage.selectWard(ward);
+        sleep(1000);
+        System.out.println("TC34:     - Da chon Phuong/Xa");
+        
+        // Dien Dia chi chi tiet
+        System.out.println("TC34:     - Dang dien Dia chi chi tiet: " + addressDetail);
+        addressPage.fillAddressDetail(addressDetail);
+        sleep(500);
+        System.out.println("TC34:     - Da dien Dia chi chi tiet");
+        
+        System.out.println("TC34: [6] DA DIEN XONG TAT CA TRUONG (TRU HO TEN)");
+        
+        // 4. Click nut "Xac nhan"
+        System.out.println("TC34: [7] Click nut 'Xac nhan'...");
+        addressPage.clickSubmit();
+        sleep(2000);
+        System.out.println("TC34: [8] Da click nut Xac nhan");
+        
+        // 5. Kiem tra thong bao loi validation
+        System.out.println("TC34: [9] Kiem tra thong bao loi...");
+        String validationMessage = addressPage.getFullNameValidationMessage();
+        System.out.println("TC34:     - Validation HTML5: '" + validationMessage + "'");
+        
+        // Neu khong lay duoc validation message tu HTML5, kiem tra errorlist
+        if (validationMessage.isEmpty()) {
+            String errorMessage = addressPage.getErrorMessage();
+            System.out.println("TC34:     - Errorlist: '" + errorMessage + "'");
+            validationMessage = errorMessage;
+        }
+        
+        // PASS neu co thong bao loi
+        System.out.println("TC34: [10] Ket qua kiem tra thong bao:");
+        if (!validationMessage.isEmpty()) {
+            System.out.println("TC34:      => CO THONG BAO LOI: '" + validationMessage + "'");
+            System.out.println("TC34:      => PASS - He thong hien thi thong bao loi dung!");
+        } else {
+            System.out.println("TC34:      => KHONG CO THONG BAO LOI");
+            System.out.println("TC34:      => FAIL - He thong phai hien thi 'Truong nay la bat buoc.'");
+        }
+        
+        Assert.assertFalse(validationMessage.isEmpty(),
+                "TC34: FAIL - Phai hien thi thong bao loi 'Truong nay la bat buoc.' khi de trong truong Ho ten.");
+        
+        // 6. Verify so dia chi khong thay doi
+        System.out.println("TC34: [11] Kiem tra so dia chi...");
+        try {
+            org.openqa.selenium.interactions.Actions actions = new org.openqa.selenium.interactions.Actions(common.DriverManager.getDriver());
+            actions.sendKeys(org.openqa.selenium.Keys.ESCAPE).perform();
+            sleep(1000);
+        } catch (Exception e) {
+            // Ignore
+        }
+        
+        addressPage.open();
+        sleep(1500);
+        
+        int countAfter = addressPage.getAddressCount();
+        System.out.println("TC34:      - So dia chi truoc: " + countBefore);
+        System.out.println("TC34:      - So dia chi sau: " + countAfter);
+        
+        if (countAfter == countBefore) {
+            System.out.println("TC34:      => PASS - So dia chi khong doi (khong luu duoc)");
+        } else {
+            System.out.println("TC34:      => FAIL - So dia chi da thay doi!");
+        }
+        
+        Assert.assertEquals(countAfter, countBefore,
+                "TC34: So dia chi phai giu nguyen. Truoc: " + countBefore + ", Sau: " + countAfter);
+        
+        System.out.println("=================================================");
+        System.out.println("TC34: ===== PASS - TEST THANH CONG =====");
+        System.out.println("TC34: 1. Co hien thi thong bao loi: YES");
+        System.out.println("TC34: 2. Noi dung: '" + validationMessage + "'");
+        System.out.println("TC34: 3. So dia chi khong doi: YES");
+        System.out.println("=================================================");
+    }
 }

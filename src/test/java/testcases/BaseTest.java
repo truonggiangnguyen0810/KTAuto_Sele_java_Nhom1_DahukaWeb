@@ -57,9 +57,17 @@ public class BaseTest {
         String reportPath = REPORT_DIR + "TestReport_" + SUITE_TIMESTAMP + ".html";
 
         new File(REPORT_DIR).mkdirs();
-
         // Giữ nguyên ảnh cũ — chỉ đảm bảo thư mục tồn tại.
         // Mỗi lần chạy tạo report HTML mới theo timestamp nên evidence cũ không bị ghi đè.
+        // COMMENT: Giu lai screenshots cu de khong mat anh cua test da pass
+        // File screenshotFolder = new File(SCREENSHOT_DIR);
+        // if (screenshotFolder.exists()) {
+        //     try { FileUtils.cleanDirectory(screenshotFolder); }
+        //     catch (IOException e) { System.err.println("Cannot clean screenshots/: " + e.getMessage()); }
+        // }
+        // screenshotFolder.mkdirs();
+        
+        // Tao folder screenshots neu chua co
         new File(SCREENSHOT_DIR).mkdirs();
 
         ExtentSparkReporter spark = new ExtentSparkReporter(reportPath);

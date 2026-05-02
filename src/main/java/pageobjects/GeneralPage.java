@@ -28,6 +28,15 @@ public class GeneralPage {
     private final By lnkLogin         = By.cssSelector(".site-user-menu a[href*='login']");
     private final By lnkRegister      = By.cssSelector("a[href*='signup']");
 
+    // Search — thanh tìm kiếm header
+    private final By btnSearchToggle   = By.id("headerSearchToggle");
+    private final By searchWrapper     = By.id("headerSearchWrapper");
+    private final By searchInput       = By.id("headerSearchInput");
+
+    // Centered popup — popup giữa màn hình (feature-popup, promo-modal, v.v.)
+    private final By featurePopup      = By.cssSelector(".feature-popup.is-open");
+    private final By promoModal        = By.cssSelector(".promo-modal.active");
+
     // Toast / thông báo toàn trang
     private final By lblToast         = By.cssSelector(".site-toast span");
     private final By wrapToast        = By.id("siteToastWrap");
@@ -80,6 +89,63 @@ public class GeneralPage {
         openUserMenu();
         JavascriptExecutor js = (JavascriptExecutor) DriverManager.getDriver();
         js.executeScript("document.getElementById('logout-form').submit();");
+    }
+
+    // ----------------------------------------------------------------
+    // Search Actions — Tìm kiếm header
+    // ----------------------------------------------------------------
+
+    /** Click nut tim kiem (icon kinh lup) tren header. */
+    public void clickSearchToggle() {
+        DriverManager.getDriver().findElement(btnSearchToggle).click();
+        sleep(500);
+    }
+
+    // ----------------------------------------------------------------
+    // Centered Popup Checks — Kiểm tra popup giữa màn hình
+    // ----------------------------------------------------------------
+
+    /**
+     * Kiem tra co popup nao hien thi giua man hinh khong.
+     * Bao gom: feature-popup (class "is-open"), promo-modal (class "active").
+     * @return true neu co bat ky popup nao dang hien giua man hinh.
+     */
+    public boolean isCenteredPopupVisible() {
+        WebDriver driver = DriverManager.getDriver();
+        boolean featureVisible = !driver.findElements(featurePopup).isEmpty();
+        boolean promoVisible = !driver.findElements(promoModal).isEmpty();
+        return featureVisible || promoVisible;
+    }
+
+    /**
+     * Cho popup giua man hinh xuat hien trong toi da maxWaitSeconds.
+     * @return true neu tim thay popup trong thoi gian cho, false neu het thoi gian.
+     */
+    public boolean waitForCenteredPopup(int maxWaitSeconds) {
+        WebDriver driver = DriverManager.getDriver();
+        long deadline = System.currentTimeMillis() + maxWaitSeconds * 1000L;
+        while (System.currentTimeMillis() < deadline) {
+            boolean featureVisible = !driver.findElements(featurePopup).isEmpty();
+            boolean promoVisible = !driver.findElements(promoModal).isEmpty();
+            if (featureVisible || promoVisible) return true;
+            sleep(300);
+        }
+        return false;
+    }
+
+    /**
+     * Lay text cua popup giua man hinh dang hien thi (neu co).
+     * Kiem tra tung loai popup va tra ve noi dung tuong ung.
+     */
+    public String getCenteredPopupInfo() {
+        WebDriver driver = DriverManager.getDriver();
+        if (!driver.findElements(featurePopup).isEmpty()) {
+            return "feature-popup is-open";
+        }
+        if (!driver.findElements(promoModal).isEmpty()) {
+            return "promo-modal active";
+        }
+        return "none";
     }
 
     // ----------------------------------------------------------------

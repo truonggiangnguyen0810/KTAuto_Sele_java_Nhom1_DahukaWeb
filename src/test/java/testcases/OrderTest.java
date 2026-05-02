@@ -3,9 +3,12 @@ package testcases;
 import common.Constant;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import pageobjects.CartPage;
+import pageobjects.CheckoutPage;
 import pageobjects.HomePage;
 import pageobjects.LoginPage;
 import pageobjects.OrderPage;
+import pageobjects.ProductDetailPage;
 
 /**
  * OrderTest — kiểm thử trang quản lý đơn hàng.
@@ -26,6 +29,41 @@ public class OrderTest extends BaseTest {
         sleep(1000);
         OrderPage orderPage = new OrderPage();
         orderPage.open();
+        orderPage.waitForOrdersToLoad();
+        return orderPage;
+    }
+
+    /** Helper: tạo một đơn hàng mẫu nếu tài khoản chưa có đơn nào. */
+    private OrderPage ensureOrderExists() {
+        OrderPage orderPage = loginAndOpenOrders();
+        if (orderPage.getOrderCount() > 0) {
+            return orderPage;
+        }
+
+        CartPage cartPage = new CartPage();
+        cartPage.open();
+        cartPage.waitForCartToLoad();
+        cartPage.clearCart();
+        cartPage.waitForCartToLoad();
+
+        ProductDetailPage detailPage = new ProductDetailPage();
+
+        detailPage.openById(Constant.SAMPLE_PRODUCT_ID);
+        detailPage.clickAddToCart();
+        sleep(1000);
+
+        cartPage.open();
+        cartPage.waitForCartToLoad();
+
+        CheckoutPage checkoutPage = cartPage.clickCheckout();
+        checkoutPage.waitForCheckout();
+        checkoutPage.selectTransfer();
+        checkoutPage.confirmPayment();
+        checkoutPage.waitForSuccess();
+
+        sleep(1000);
+        orderPage.open();
+        orderPage.waitForOrdersToLoad();
         return orderPage;
     }
 
@@ -39,11 +77,14 @@ public class OrderTest extends BaseTest {
 
     @Test
     public void TC35_ViewOrderDetail() {
-        OrderPage orderPage = loginAndOpenOrders();
+        OrderPage orderPage = ensureOrderExists();
 
-        if (orderPage.getOrderCount() == 0) {
-            Assert.fail("Không có đơn hàng nào. Cần đặt hàng trước khi chạy TC này.");
-        }
+        Assert.assertTrue(orderPage.getOrderCount() > 0,
+                "Cần có đơn hàng để xem chi tiết.");
+
+        String orderCodeBefore = orderPage.getFirstOrderCode();
+        Assert.assertFalse(orderCodeBefore.isEmpty(),
+                "Mã đơn hàng phải hiển thị ở danh sách.");
 
         orderPage.viewOrderDetail(0);
         sleep(1000);
@@ -52,17 +93,25 @@ public class OrderTest extends BaseTest {
                 "Phải chuyển sang trang chi tiết đơn hàng. URL: " + orderPage.getCurrentUrl());
         Assert.assertFalse(orderPage.getDetailOrderCode().isEmpty(),
                 "Mã đơn hàng phải hiển thị trên trang chi tiết.");
+        Assert.assertEquals(orderPage.getDetailOrderCode(), orderCodeBefore,
+                "Mã đơn hàng ở danh sách và chi tiết phải khớp nhau.");
+        Assert.assertFalse(orderPage.getActiveOrderStatusText().isEmpty(),
+                "Trạng thái đơn hàng active phải hiển thị trên trang chi tiết.");
+        Assert.assertFalse(orderPage.getFirstOrderTotal().isEmpty(),
+                "Tổng tiền đơn hàng phải hiển thị ở danh sách hoặc chi tiết.");
     }
 
     @Test
     public void TC36_OpenCancelOrderPage() {
-        OrderPage orderPage = loginAndOpenOrders();
+        OrderPage orderPage = ensureOrderExists();
 
         if (!orderPage.hasCancellableOrder()) {
             Assert.fail("Không có đơn hàng nào có thể hủy (trạng thái pending/processing).");
         }
 
-        orderPage.cancelFirstCancellableOrder();
+        orderPage.viewOrderDetail(0);
+        sleep(500);
+        orderPage.clickCancelFromDetail();
         sleep(500);
 
         Assert.assertTrue(orderPage.isOnCancelPage(),
@@ -71,13 +120,20 @@ public class OrderTest extends BaseTest {
 
     @Test
     public void TC37_CancelOrderWithReason() {
-        OrderPage orderPage = loginAndOpenOrders();
+        OrderPage orderPage = ensureOrderExists();
 
         if (!orderPage.hasCancellableOrder()) {
             Assert.fail("Không có đơn hàng nào có thể hủy.");
         }
 
-        orderPage.cancelFirstCancellableOrder();
+        int countBefore = orderPage.getOrderCount();
+        String statusBefore = orderPage.getFirstOrderStatus();
+        Assert.assertFalse(statusBefore.isEmpty(),
+                "Trạng thái đơn hàng phải hiển thị trước khi hủy.");
+
+        orderPage.viewOrderDetail(0);
+        sleep(500);
+        orderPage.clickCancelFromDetail();
         sleep(500);
 
         // Chọn lý do hủy đầu tiên
@@ -85,10 +141,11 @@ public class OrderTest extends BaseTest {
         orderPage.confirmCancel();
         sleep(1000);
 
-        // Sau khi hủy → redirect về trang đơn hàng hoặc chi tiết
         String currentUrl = orderPage.getCurrentUrl();
         Assert.assertTrue(
                 currentUrl.contains("/account/orders/"),
                 "Sau khi hủy phải redirect về trang đơn hàng. URL: " + currentUrl);
+        Assert.assertTrue(orderPage.getOrderCount() <= countBefore,
+                "Sau khi hủy đơn, số đơn hiển thị không được tăng lên.");
     }
 }
