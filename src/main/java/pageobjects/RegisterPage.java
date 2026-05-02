@@ -104,9 +104,10 @@ public class RegisterPage extends GeneralPage {
 
     /**
      * Kiểm tra đang ở trang đăng ký không.
+     * URL thực tế: /account/signup/ (không có 's')
      */
     public boolean isOnRegisterPage() {
-        return DriverManager.getDriver().getCurrentUrl().contains("/accounts/signup/");
+        return DriverManager.getDriver().getCurrentUrl().contains("/account/signup/");
     }
 
     /**

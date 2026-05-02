@@ -22,12 +22,13 @@ public class LoginPage extends GeneralPage {
     // ----------------------------------------------------------------
     // Locators
     // ----------------------------------------------------------------
-    private final By txtPhone      = By.id("id_username");
-    private final By txtPassword   = By.id("id_password");
-    private final By btnLogin      = By.cssSelector("button[type='submit'].btn-minimal");
-    private final By lblError      = By.cssSelector(".login-message.error");
-    private final By lblMessage    = By.cssSelector(".login-message");
-    private final By lnkRegister   = By.cssSelector("a[href*='signup']");
+    private final By txtPhone           = By.id("id_username");
+    private final By txtPassword        = By.id("id_password");
+    private final By btnLogin           = By.cssSelector("button[type='submit'].btn-minimal");
+    private final By lblError           = By.cssSelector(".login-message.error");
+    private final By lblMessage         = By.cssSelector(".login-message");
+    private final By lnkRegister        = By.cssSelector("a[href*='signup']");
+    private final By lnkForgotPassword  = By.cssSelector("a[href*='public-change-password']");
 
     // ----------------------------------------------------------------
     // Actions
@@ -50,6 +51,14 @@ public class LoginPage extends GeneralPage {
     public RegisterPage gotoRegisterPage() {
         DriverManager.getDriver().findElement(lnkRegister).click();
         return new RegisterPage();
+    }
+
+    /**
+     * Click link "Đổi mật khẩu?" trên trang login → vào trang ForgotPassword.
+     */
+    public ForgotPasswordPage gotoForgotPasswordPage() {
+        DriverManager.getDriver().findElement(lnkForgotPassword).click();
+        return new ForgotPasswordPage();
     }
 
     // ----------------------------------------------------------------

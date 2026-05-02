@@ -57,7 +57,8 @@ public class BaseTest {
         String reportPath = REPORT_DIR + "TestReport_" + SUITE_TIMESTAMP + ".html";
 
         new File(REPORT_DIR).mkdirs();
-
+        // Giữ nguyên ảnh cũ — chỉ đảm bảo thư mục tồn tại.
+        // Mỗi lần chạy tạo report HTML mới theo timestamp nên evidence cũ không bị ghi đè.
         // COMMENT: Giu lai screenshots cu de khong mat anh cua test da pass
         // File screenshotFolder = new File(SCREENSHOT_DIR);
         // if (screenshotFolder.exists()) {
