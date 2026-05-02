@@ -65,20 +65,113 @@
     </test>
 
     <!-- ==================== CART ==================== -->
-    <test name="TC19_CartRedirectsToLoginWhenNotLoggedIn" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="TC19_CartRedirectsToLoginWhenNotLoggedIn"/></methods></class></classes>
+    <test name="CART001_ShowCartWithProducts" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART001_ShowCartWithProducts"/></methods></class></classes>
     </test>
-    <test name="TC20_CartAccessibleAfterLogin" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="TC20_CartAccessibleAfterLogin"/></methods></class></classes>
+    <test name="CART002_ShowEmptyCart" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART002_ShowEmptyCart"/></methods></class></classes>
     </test>
-    <test name="TC21_EmptyCartShowsMessage" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="TC21_EmptyCartShowsMessage"/></methods></class></classes>
+    <test name="CART003_AddProductToCart" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART003_AddProductToCart"/></methods></class></classes>
     </test>
-    <test name="TC22_IncreaseCartItemQuantity" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="TC22_IncreaseCartItemQuantity"/></methods></class></classes>
+    <test name="CART004_AddExistingProductIncreasesQty" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART004_AddExistingProductIncreasesQty"/></methods></class></classes>
     </test>
-    <test name="TC23_ProceedToCheckout" preserve-order="true">
-        <classes><class name="testcases.CartTest"><methods><include name="TC23_ProceedToCheckout"/></methods></class></classes>
+    <test name="CART005_AddOutOfStockShowsError" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART005_AddOutOfStockShowsError"/></methods></class></classes>
+    </test>
+    <test name="CART006_IncreaseQuantity" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART006_IncreaseQuantity"/></methods></class></classes>
+    </test>
+    <test name="CART007_IncreaseQtyBeyondStock" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART007_IncreaseQtyBeyondStock"/></methods></class></classes>
+    </test>
+    <test name="CART008_DecreaseQuantity" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART008_DecreaseQuantity"/></methods></class></classes>
+    </test>
+    <test name="CART009_PreventQtyLessThanOne" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART009_PreventQtyLessThanOne"/></methods></class></classes>
+    </test>
+    <test name="CART010_ValidQuantityInput" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART010_ValidQuantityInput"/></methods></class></classes>
+    </test>
+    <test name="CART011_InvalidQuantityZero" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART011_InvalidQuantityZero"/></methods></class></classes>
+    </test>
+    <test name="CART012_InvalidQuantityNegative" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART012_InvalidQuantityNegative"/></methods></class></classes>
+    </test>
+    <test name="CART013_DeleteProduct" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART013_DeleteProduct"/></methods></class></classes>
+    </test>
+    <test name="CART014_ConfirmDelete" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART014_ConfirmDelete"/></methods></class></classes>
+    </test>
+    <test name="CART015_CancelDelete" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART015_CancelDelete"/></methods></class></classes>
+    </test>
+    <test name="CART016_EmptyCartBlocksCheckout" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART016_EmptyCartBlocksCheckout"/></methods></class></classes>
+    </test>
+    <test name="CART017_TotalPriceCorrect" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART017_TotalPriceCorrect"/></methods></class></classes>
+    </test>
+    <test name="CART018_TransferDataToCheckout" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART018_TransferDataToCheckout"/></methods></class></classes>
+    </test>
+    <test name="CART019_ShowDeposit" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART019_ShowDeposit"/></methods></class></classes>
+    </test>
+    <test name="CART020_IncreaseDeposit" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART020_IncreaseDeposit"/></methods></class></classes>
+    </test>
+    <test name="CART021_DecreaseDeposit" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART021_DecreaseDeposit"/></methods></class></classes>
+    </test>
+    <test name="CART022_MaxDepositFiftyPercent" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART022_MaxDepositFiftyPercent"/></methods></class></classes>
+    </test>
+    <test name="CART023_MinDepositTenPercent" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART023_MinDepositTenPercent"/></methods></class></classes>
+    </test>
+    <test name="CART024_DepositCalculation" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART024_DepositCalculation"/></methods></class></classes>
+    </test>
+    <test name="CART025_TransferDepositData" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART025_TransferDepositData"/></methods></class></classes>
+    </test>
+    <test name="CART026_TransferWithoutDeposit" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART026_TransferWithoutDeposit"/></methods></class></classes>
+    </test>
+    <test name="CART027_TransferWithDepositShowsQR" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART027_TransferWithDepositShowsQR"/></methods></class></classes>
+    </test>
+    <test name="CART028_ShowQR" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART028_ShowQR"/></methods></class></classes>
+    </test>
+    <test name="CART029_QrExpires" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART029_QrExpires"/></methods></class></classes>
+    </test>
+    <test name="CART030_ConfirmPaymentSuccess" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART030_ConfirmPaymentSuccess"/></methods></class></classes>
+    </test>
+    <test name="CART031_CashWithoutDepositBlocked" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART031_CashWithoutDepositBlocked"/></methods></class></classes>
+    </test>
+    <test name="CART032_CashWithDepositAllowed" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART032_CashWithDepositAllowed"/></methods></class></classes>
+    </test>
+    <test name="CART033_CashUiBold" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART033_CashUiBold"/></methods></class></classes>
+    </test>
+    <test name="CART034_ShowTransferDepositNotice" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART034_ShowTransferDepositNotice"/></methods></class></classes>
+    </test>
+    <test name="CART035_CompleteCashPayment" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART035_CompleteCashPayment"/></methods></class></classes>
+    </test>
+    <test name="CART036_NoAddressBlocksCheckout" preserve-order="true">
+        <classes><class name="testcases.CartTest"><methods><include name="CART036_NoAddressBlocksCheckout"/></methods></class></classes>
     </test>
 
     <!-- ==================== PROFILE ==================== -->
@@ -116,17 +209,10 @@
     </test>
 
     <!-- ==================== ORDER ==================== -->
-    <test name="TC34_OrderListLoadsAfterLogin" preserve-order="true">
-        <classes><class name="testcases.OrderTest"><methods><include name="TC34_OrderListLoadsAfterLogin"/></methods></class></classes>
-    </test>
-    <test name="TC35_ViewOrderDetail" preserve-order="true">
-        <classes><class name="testcases.OrderTest"><methods><include name="TC35_ViewOrderDetail"/></methods></class></classes>
-    </test>
-    <test name="TC36_OpenCancelOrderPage" preserve-order="true">
-        <classes><class name="testcases.OrderTest"><methods><include name="TC36_OpenCancelOrderPage"/></methods></class></classes>
-    </test>
-    <test name="TC37_CancelOrderWithReason" preserve-order="true">
-        <classes><class name="testcases.OrderTest"><methods><include name="TC37_CancelOrderWithReason"/></methods></class></classes>
+    <test name="Order_AllManualCases" preserve-order="true">
+        <classes>
+            <class name="testcases.OrderTest"/>
+        </classes>
     </test>
 
 </suite>

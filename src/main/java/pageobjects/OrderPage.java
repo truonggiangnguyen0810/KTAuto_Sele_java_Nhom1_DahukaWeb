@@ -4,7 +4,6 @@ import common.Constant;
 import common.DriverManager;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
@@ -29,7 +28,6 @@ import java.util.List;
  *   - input[name='cancel_reason_choice'] → radio lý do hủy
  *   - #id_cancel_reason → textarea lý do khác
  *   - button.account-btn-dark[type='submit'] → nút "Xác nhận hủy đơn"
- *   - a.account-btn-dark → nút "Trở lại"
  */
 public class OrderPage extends GeneralPage {
 
@@ -41,6 +39,8 @@ public class OrderPage extends GeneralPage {
     private final By lnkCancelOrder   = By.cssSelector(".order-cancel");
     private final By lnkViewDetail    = By.cssSelector(".order-actions a:last-child");
     private final By lblEmptyOrders   = By.cssSelector(".account-card");
+    private final By lblOrderStatus   = By.cssSelector(".order-status, .order-state, .status");
+    private final By lblOrderTotal    = By.cssSelector(".order-total strong");
 
     // ----------------------------------------------------------------
     // Locators — Chi tiết đơn hàng
@@ -55,7 +55,6 @@ public class OrderPage extends GeneralPage {
     private final By rdoCancelReasons = By.cssSelector("input[name='cancel_reason_choice']");
     private final By txtCancelReason  = By.id("id_cancel_reason");
     private final By btnConfirmCancel = By.cssSelector("button.account-btn-dark[type='submit']");
-    private final By btnBackToDetail  = By.cssSelector("a.account-btn-dark");
 
     // ----------------------------------------------------------------
     // Navigation
@@ -66,6 +65,16 @@ public class OrderPage extends GeneralPage {
         DriverManager.getDriver().get(Constant.SHOP_URL + "/account/orders/");
     }
 
+    /** Đợi danh sách đơn hàng hoặc trạng thái trống hiển thị. */
+    public void waitForOrdersToLoad() {
+        try {
+            new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(5))
+                    .until(driver -> !driver.findElements(rowOrders).isEmpty()
+                            || !driver.findElements(lblEmptyOrders).isEmpty());
+        } catch (Exception ignored) {
+        }
+    }
+
     // ----------------------------------------------------------------
     // Actions — Danh sách
     // ----------------------------------------------------------------
@@ -74,7 +83,7 @@ public class OrderPage extends GeneralPage {
     public void viewOrderDetail(int index) {
         List<WebElement> orders = DriverManager.getDriver().findElements(rowOrders);
         if (index < orders.size()) {
-            orders.get(index).findElement(By.cssSelector(".order-actions a:last-child")).click();
+            orders.get(index).findElement(lnkViewDetail).click();
         }
     }
 
@@ -127,15 +136,38 @@ public class OrderPage extends GeneralPage {
         return DriverManager.getDriver().findElements(rowOrders).size();
     }
 
+    /** Kiểm tra danh sách đơn hàng có ít nhất 1 đơn hay không. */
+    public boolean hasOrders() {
+        return getOrderCount() > 0;
+    }
+
     /** Lấy mã đơn hàng đầu tiên. */
     public String getFirstOrderCode() {
         List<WebElement> codes = DriverManager.getDriver().findElements(lblOrderCode);
         return codes.isEmpty() ? "" : codes.get(0).getText().trim();
     }
 
+    /** Lấy trạng thái của đơn hàng đầu tiên nếu có. */
+    public String getFirstOrderStatus() {
+        List<WebElement> statuses = DriverManager.getDriver().findElements(lblOrderStatus);
+        return statuses.isEmpty() ? "" : statuses.get(0).getText().trim();
+    }
+
+    /** Lấy text của trạng thái active trên trang chi tiết đơn hàng. */
+    public String getActiveOrderStatusText() {
+        List<WebElement> statuses = DriverManager.getDriver().findElements(rowStatusSteps);
+        return statuses.isEmpty() ? "" : statuses.get(0).getText().trim();
+    }
+
+    /** Lấy tổng tiền của đơn hàng đầu tiên nếu có. */
+    public String getFirstOrderTotal() {
+        List<WebElement> totals = DriverManager.getDriver().findElements(lblOrderTotal);
+        return totals.isEmpty() ? "" : totals.get(0).getText().trim();
+    }
+
     /** Kiểm tra có đơn hàng nào có thể hủy không. */
     public boolean hasCancellableOrder() {
-        return !DriverManager.getDriver().findElements(lnkCancelOrder).isEmpty();
+        return DriverManager.getDriver().findElements(lnkCancelOrder).size() > 0;
     }
 
     /** Lấy mã đơn hàng trên trang chi tiết. */
