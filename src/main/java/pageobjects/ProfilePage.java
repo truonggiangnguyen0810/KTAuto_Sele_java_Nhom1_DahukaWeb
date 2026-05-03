@@ -47,7 +47,7 @@ public class ProfilePage extends GeneralPage {
     private final By rdoGender    = By.cssSelector("input[name='gender']");
     private final By btnSave      = By.cssSelector("button.account-btn-outline[type='submit']");
     private final By lblErrors    = By.cssSelector(".account-errors, .errorlist");
-    private final By lnkChangePwd = By.cssSelector("a[href*='change_password']");
+    private final By lnkChangePwd = By.cssSelector("a[href*='change-password']");
 
     // ----------------------------------------------------------------
     // Navigation

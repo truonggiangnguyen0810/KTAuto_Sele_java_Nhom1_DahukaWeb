@@ -71,13 +71,40 @@ public class ChangePasswordPage extends GeneralPage {
     // ----------------------------------------------------------------
 
     public String getErrorMessage() {
+        // 1. Thử .errorlist (lỗi form validation: không khớp, trống...)
         try {
-            new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(5))
+            new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(2))
                     .until(ExpectedConditions.visibilityOfElementLocated(lblErrors));
-            return DriverManager.getDriver().findElement(lblErrors).getText().trim();
-        } catch (Exception e) {
-            return "";
-        }
+            String msg = DriverManager.getDriver().findElement(lblErrors).getText().trim();
+            if (!msg.isEmpty()) return msg;
+        } catch (Exception ignored) {}
+
+        // 2. Đọc toast ngay từ DOM bằng JS — không wait, không throw exception
+        // Toast "Mật khẩu cũ không chính xác" render ngay sau page load
+        // nhưng tự ẩn sau vài giây — cần đọc trước khi nó ẩn
+        try {
+            String js =
+                "var selectors = ['#siteToastWrap span','#siteToastWrap .toast-msg'," +
+                "'.site-toast span','.site-toast .toast-msg'," +
+                "'[id*=\"toast\"] span','[class*=\"toast\"] span'," +
+                "'[class*=\"alert\"] span','[class*=\"message\"] span'];" +
+                "for(var s=0;s<selectors.length;s++){" +
+                "  var els=document.querySelectorAll(selectors[s]);" +
+                "  for(var i=0;i<els.length;i++){" +
+                "    var t=els[i].textContent.trim();" +
+                "    if(t && t.length>3) return t;" +
+                "  }" +
+                "}" +
+                // Fallback: tìm trong toàn bộ #siteToastWrap
+                "var wrap=document.getElementById('siteToastWrap');" +
+                "if(wrap){var t=wrap.textContent.trim();if(t && t.length>3) return t;}" +
+                "return '';";
+            String msg = (String) ((org.openqa.selenium.JavascriptExecutor) DriverManager.getDriver())
+                    .executeScript(js);
+            if (msg != null && !msg.trim().isEmpty()) return msg.trim();
+        } catch (Exception ignored) {}
+
+        return "";
     }
 
     public boolean isOnChangePasswordPage() {

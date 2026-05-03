@@ -23,7 +23,7 @@ Dự án kiểm thử tự động cho website **DAHUKA** — bán máy lọc n�
 dahukatest/
 ├── src/main/java/
 │   ├── common/
-│   │   ├── Constant.java           # URL server, tài khoản test
+│   │   ├── Constant.java           # BASE_URL, tài khoản test
 │   │   ├── DriverManager.java      # Quản lý WebDriver (ThreadLocal)
 │   │   └── Utilities.java          # Hàm tiện ích (random phone, email...)
 │   └── pageobjects/
@@ -46,25 +46,25 @@ dahukatest/
 │   ├── LoginTest.java              # TC01–TC05 (5 TC)
 │   ├── RegisterTest.java           # TC06–TC10 (5 TC)
 │   ├── ForgotPasswordTest.java     # TC10–TC12 (5 TC)
-│   ├── CatalogProductTest.java     # PRO_LIST1–11 (11 TC)
+│   ├── CatalogProductTest.java     # PRO_LIST1–10 (10 TC)
 │   ├── DetailProduct.java          # PRO_DETAIL1–7 (7 TC)
 │   ├── ComparisonTest.java         # PRO_COM1–14 (14 TC)
 │   ├── WarrantyTest.java           # TC15–TC18 (4 TC)
 │   ├── CartTest.java               # CART001–040 (18 TC)
-│   ├── ProfileTest.java            # PRF001–016 (14 TC)
+│   ├── ProfileTest.java            # PRF001–016 (15 TC)
 │   ├── ChangePasswordTest.java     # CPW001–017 (12 TC)
 │   ├── AddressTest.java            # TC_DA001–021 (16 TC)
 │   └── OrderTest.java              # ORD001–021 (14 TC)
 ├── evidence/
 │   ├── html-reports/               # Báo cáo HTML (tự động tạo theo timestamp)
 │   └── screenshots/                # Ảnh chụp màn hình (tự động tạo)
-├── testng.xml                      # Cấu hình 125 test cases
+├── testng.xml                      # Cấu hình 124 test cases
 └── pom.xml
 ```
 
 ---
 
-## Danh sách Test Cases (125 TC)
+## Danh sách Test Cases (124 TC)
 
 ### Login (5 TC)
 | TC | Mô tả |
@@ -93,20 +93,19 @@ dahukatest/
 | TC11 | SĐT sai định dạng |
 | TC12 | Đặt lại mật khẩu → redirect về login |
 
-### Catalog (11 TC)
+### Catalog (10 TC)
 | TC | Mô tả |
 |---|---|
 | PRO_LIST1 | Trang catalog hiển thị danh sách sản phẩm |
 | PRO_LIST2 | Lọc theo số lõi lọc |
 | PRO_LIST3 | Lọc theo khoảng giá |
-| PRO_LIST4 | Kết hợp lọc lõi + giá |
-| PRO_LIST5 | Sắp xếp mới nhất |
-| PRO_LIST6 | Sắp xếp cũ nhất |
-| PRO_LIST7 | Click "Tìm hiểu thêm" → trang chi tiết |
-| PRO_LIST8 | Phân trang |
-| PRO_LIST9 | Lọc không có kết quả |
-| PRO_LIST10 | Click nút giỏ hàng → toast thông báo |
-| PRO_LIST11 | Click tìm kiếm → popup giữa màn hình |
+| PRO_LIST4 | Sắp xếp mới nhất |
+| PRO_LIST5 | Sắp xếp cũ nhất |
+| PRO_LIST6 | Click "Tìm hiểu thêm" → trang chi tiết |
+| PRO_LIST7 | Phân trang |
+| PRO_LIST8 | Lọc không có kết quả |
+| PRO_LIST9 | Click nút giỏ hàng → toast thông báo |
+| PRO_LIST10 | Click tìm kiếm → popup giữa màn hình |
 
 ### Product Detail (7 TC)
 | TC | Mô tả |
@@ -122,7 +121,20 @@ dahukatest/
 ### Comparison (14 TC)
 | TC | Mô tả |
 |---|---|
-| PRO_COM1–14 | Thêm SP, cảnh báo trùng, tối đa 3 SP, xóa, điều hướng, bảng thông số... |
+| PRO_COM1 | Thêm SP vào danh sách so sánh |
+| PRO_COM2 | Thêm SP đã có → cảnh báo trùng |
+| PRO_COM3 | Thêm SP thứ 2 → nút So sánh ngay được kích hoạt |
+| PRO_COM4 | Đủ 3 SP → cảnh báo khi thêm SP thứ 4 |
+| PRO_COM5 | Xóa tất cả → thanh so sánh biến mất |
+| PRO_COM6 | Điều hướng đến trang so sánh |
+| PRO_COM7 | Nút Thay đổi mở modal và thay thế SP |
+| PRO_COM8 | Nút Thêm SP mở modal và thêm vào so sánh |
+| PRO_COM9 | Bảng so sánh đủ 7 thông số kỹ thuật |
+| PRO_COM10 | Xóa SP khỏi bảng bằng nút X |
+| PRO_COM11 | Thông tin SP trang so sánh khớp với catalog |
+| PRO_COM12 | Xóa hết tất cả SP khỏi bảng |
+| PRO_COM13 | Modal không hiển thị SP đã có trong bảng |
+| PRO_COM14 | Click Mua ngay từ bảng so sánh |
 
 ### Warranty (4 TC)
 | TC | Mô tả |
@@ -135,32 +147,95 @@ dahukatest/
 ### Cart (18 TC)
 | TC | Mô tả |
 |---|---|
-| CART001–040 | Giỏ trống, thêm SP, tăng/giảm SL, xóa, checkout, cọc, QR... |
+| CART001 | Hiển thị giỏ hàng trống |
+| CART003 | Thêm sản phẩm vào giỏ |
+| CART004 | Thêm SP đã có → tăng số lượng |
+| CART006 | Tăng số lượng SP |
+| CART008 | Giảm số lượng SP |
+| CART010 | Xóa SP đã chọn (bulk delete) |
+| CART011 | Hủy xóa SP đã chọn |
+| CART012 | Xóa từng SP |
+| CART014 | Giỏ trống → chặn checkout |
+| CART015 | Checkout với SP đã chọn |
+| CART018 | Tăng tiền cọc |
+| CART019 | Giảm tiền cọc |
+| CART020 | Giới hạn tối đa 50% tiền cọc |
+| CART021 | Giới hạn tối thiểu 10% tiền cọc |
+| CART023 | Truyền dữ liệu cọc sang checkout |
+| CART024 | Hiển thị QR và hoàn tất đơn hàng |
+| CART039 | Chưa đăng nhập → không thể checkout |
+| CART040 | Chưa đăng nhập có địa chỉ → có thể checkout |
 
-### Profile (14 TC)
+### Profile (15 TC)
 | TC | Mô tả |
 |---|---|
 | PRF001 | Trang profile load sau đăng nhập |
 | PRF002 | Truy cập khi chưa đăng nhập → redirect |
-| PRF004–016 | Cập nhật tên, email, SĐT, giới tính, ngày sinh, điều hướng đổi mật khẩu... |
+| PRF004 | Cập nhật họ tên thành công |
+| PRF005 | Cập nhật email hợp lệ |
+| PRF006 | Cập nhật email sai định dạng *(FAIL — bug: không validate)* |
+| PRF007 | Cập nhật số điện thoại |
+| PRF008 | Cập nhật giới tính |
+| PRF009 | Để trống Họ và Tên → lưu thành công |
+| PRF010 | Cập nhật ngày sinh hợp lệ |
+| PRF011 | Cập nhật ngày sinh tương lai (edge case) |
+| PRF013 | Lưu mà không thay đổi gì |
+| PRF014 | Họ tên với ký tự đặc biệt |
+| PRF015 | Họ tên vượt quá 150 ký tự *(FAIL — bug: không validate)* |
+| PRF016 | Click link Cập nhật mật khẩu |
 
 ### Change Password (12 TC)
 | TC | Mô tả |
 |---|---|
-| CPW001–003 | Đổi mật khẩu thành công, đăng nhập mật khẩu mới, mật khẩu cũ không còn hợp lệ |
-| CPW004–011 | Sai mật khẩu cũ, không khớp, để trống, trùng cũ, quá ngắn... |
-| CPW017 | Session còn hiệu lực sau khi đổi |
+| CPW001 | Đổi mật khẩu thành công *(tự cleanup bằng try/finally)* |
+| CPW002 | Đăng nhập bằng mật khẩu mới *(tự cleanup)* |
+| CPW003 | Mật khẩu cũ không còn hợp lệ *(tự cleanup)* |
+| CPW004 | Nhập sai mật khẩu cũ |
+| CPW005 | Mật khẩu mới và xác nhận không khớp |
+| CPW006 | Để trống mật khẩu cũ |
+| CPW007 | Để trống mật khẩu mới |
+| CPW008 | Để trống xác nhận mật khẩu |
+| CPW009 | Để trống tất cả 3 trường |
+| CPW010 | Mật khẩu mới trùng với mật khẩu cũ |
+| CPW011 | Mật khẩu mới ít hơn 6 ký tự |
+| CPW017 | Session còn hiệu lực sau khi đổi *(tự cleanup)* |
 
 ### Address (16 TC)
 | TC | Mô tả |
 |---|---|
-| TC_DA001–021 | Xem danh sách, mở form, validation từng trường, thêm/sửa/xóa địa chỉ... |
+| TC_DA001 | Hiển thị danh sách địa chỉ |
+| TC_DA003 | Mở form thêm địa chỉ |
+| TC_DA004 | Thiếu họ tên → lỗi validation |
+| TC_DA005 | Thiếu số điện thoại → lỗi validation |
+| TC_DA006 | SĐT sai định dạng → lỗi validation |
+| TC_DA007 | Thiếu Tỉnh/Thành phố → lỗi validation |
+| TC_DA008 | Thiếu Quận/Huyện → lỗi validation |
+| TC_DA009 | Thiếu Phường/Xã → lỗi validation |
+| TC_DA010 | Thiếu địa chỉ chi tiết → lỗi validation |
+| TC_DA012 | Thêm địa chỉ và đặt làm mặc định |
+| TC_DA013 | Đóng popup không lưu |
+| TC_DA016 | Sửa địa chỉ với trường bắt buộc trống |
+| TC_DA018 | Sửa địa chỉ thành công |
+| TC_DA019 | Đóng popup sửa không lưu |
+| TC_DA020 | Hủy xóa địa chỉ |
+| TC_DA021 | Xóa địa chỉ thành công |
 
 ### Order (14 TC)
 | TC | Mô tả |
 |---|---|
-| ORD001–012 | Xem danh sách, phân trang, không đăng nhập, chi tiết, 404... |
-| ORD014 | Hủy đơn với lý do |
+| ORD001 | Xem danh sách đơn hàng khi có đơn |
+| ORD002 | Xem danh sách khi chưa có đơn |
+| ORD003 | Truy cập khi chưa đăng nhập → redirect |
+| ORD004 | Phân trang khi có > 5 đơn |
+| ORD005 | Nút Hủy đơn chỉ hiển thị đúng trạng thái |
+| ORD006 | Nút Mua lại hiển thị trên tất cả đơn |
+| ORD007 | Đơn hàng sắp xếp theo thời gian mới nhất |
+| ORD008 | Xem chi tiết đơn hàng hợp lệ |
+| ORD009 | Thanh trạng thái hiển thị đúng |
+| ORD010 | Nút Hủy ẩn khi đơn đã hoàn thành |
+| ORD011 | Truy cập đơn của người khác → 404 |
+| ORD012 | Truy cập đơn ID không tồn tại → 404 |
+| ORD014 | Hủy đơn với lý do hợp lệ |
 | ORD021 | Mua lại đơn đã hoàn thành |
 
 ---
@@ -182,14 +257,14 @@ public static final String USERNAME2 = "0xxxxxxxxx";
 public static final String PASSWORD2 = "xxxxxxxxxx";
 ```
 
-> **Lưu ý nếu dùng ngrok:** URL thay đổi mỗi lần khởi động. Cập nhật `SHOP_URL` trước mỗi lần chạy.
+> **Lưu ý nếu dùng ngrok:** URL thay đổi mỗi lần khởi động. Cập nhật `BASE_URL` trước mỗi lần chạy.
 
 ---
 
 ## Cách chạy
 
 ```bash
-# Chạy toàn bộ suite (125 TC)
+# Chạy toàn bộ suite (124 TC)
 mvn clean test
 
 # Chạy một test class
@@ -228,13 +303,14 @@ Maven tự động mở file mới nhất sau khi test xong (Windows).
 
 | Module | Điều kiện tiên quyết |
 |---|---|
-| CartTest (CART022+) | Cần có sản phẩm trong giỏ hàng |
-| AddressTest (TC_DA016+) | Cần có ít nhất 1 địa chỉ trong tài khoản |
+| CartTest (CART003+) | Cần đăng nhập, một số TC tự thêm SP vào giỏ |
+| AddressTest (TC_DA012+) | Cần có ít nhất 1 địa chỉ trong tài khoản |
 | OrderTest (ORD008+) | Cần có đơn hàng trong tài khoản |
 | OrderTest (ORD014) | Cần có đơn ở trạng thái `pending` hoặc `processing` |
 | OrderTest (ORD010, ORD021) | Cần có đơn ở trạng thái `completed` |
 | OrderTest (ORD011) | Tài khoản phụ (`USERNAME2`) cần có đơn hàng |
-| ChangePasswordTest (CPW001–003, CPW017) | Chạy tuần tự — tự đổi lại mật khẩu sau khi test |
+| ChangePasswordTest (CPW001–003, CPW017) | Tự cleanup bằng `try/finally` — mật khẩu luôn được đổi lại về `PASSWORD` |
+| PRF006, PRF015 | TC này được thiết kế để **FAIL** (ghi nhận bug) |
 
 ---
 

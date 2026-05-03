@@ -34,6 +34,8 @@ public class ComparisonTest extends BaseTest {
         Assert.assertEquals(catalogPage.getCompareBtnOpacity(), "1",
                 "Nut 'So sanh ngay' phai enabled (opacity=1).");
 
+        sleep(4500);
+
         ComparisonPage comparisonPage = catalogPage.clickCompareNow();
         sleep(1500);
 
@@ -266,6 +268,8 @@ public class ComparisonTest extends BaseTest {
                 "Label phai chua '2 san pham'. Thuc te: '" + catalogPage.getCompareCountLabel() + "'");
         Assert.assertEquals(catalogPage.getCompareBtnOpacity(), "1",
                 "Nut 'So sanh ngay' phai enabled (opacity=1).");
+
+        sleep(4500);
 
         ComparisonPage comparisonPage = catalogPage.clickCompareNow();
         sleep(1500);
@@ -529,7 +533,7 @@ public class ComparisonTest extends BaseTest {
         catalogPage.addToCompare(0);
         sleep(4500);
         catalogPage.addToCompare(1);
-        sleep(500);
+        sleep(4500);
 
         ComparisonPage comparisonPage = catalogPage.clickCompareNow();
         sleep(1500);
@@ -654,7 +658,7 @@ public class ComparisonTest extends BaseTest {
         catalogPage.addToCompare(0);
         sleep(4500);
         catalogPage.addToCompare(1);
-        sleep(500);
+        sleep(4500);
 
         Assert.assertTrue(catalogPage.isCompareBarActive(),
                 "Thanh so sanh phai active sau khi them 2 SP.");

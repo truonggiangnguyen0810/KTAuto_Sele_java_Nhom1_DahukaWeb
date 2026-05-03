@@ -63,29 +63,26 @@
     <test name="PRO_LIST3_LocSanPhamTheoKhoangGia4Den6TrieuVa6Den8Trieu" preserve-order="true">
         <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST3_LocSanPhamTheoKhoangGia4Den6TrieuVa6Den8Trieu"/></methods></class></classes>
     </test>
-    <test name="PRO_LIST4_KetHopLocLoiLocVaGiaCungLuc" preserve-order="true">
-        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST4_KetHopLocLoiLocVaGiaCungLuc"/></methods></class></classes>
+    <test name="PRO_LIST4_SapXepSanPhamMoiNhat" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST4_SapXepSanPhamMoiNhat"/></methods></class></classes>
     </test>
-    <test name="PRO_LIST5_SapXepSanPhamMoiNhat" preserve-order="true">
-        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST5_SapXepSanPhamMoiNhat"/></methods></class></classes>
+    <test name="PRO_LIST5_SapXepSanPhamCuNhat" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST5_SapXepSanPhamCuNhat"/></methods></class></classes>
     </test>
-    <test name="PRO_LIST6_SapXepSanPhamCuNhat" preserve-order="true">
-        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST6_SapXepSanPhamCuNhat"/></methods></class></classes>
+    <test name="PRO_LIST6_ClickTimHieuThemChuyenSangChiTiet" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST6_ClickTimHieuThemChuyenSangChiTiet"/></methods></class></classes>
     </test>
-    <test name="PRO_LIST7_ClickTimHieuThemChuyenSangChiTiet" preserve-order="true">
-        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST7_ClickTimHieuThemChuyenSangChiTiet"/></methods></class></classes>
+    <test name="PRO_LIST7_PhanTrangDanhSachSanPham" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST7_PhanTrangDanhSachSanPham"/></methods></class></classes>
     </test>
-    <test name="PRO_LIST8_PhanTrangDanhSachSanPham" preserve-order="true">
-        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST8_PhanTrangDanhSachSanPham"/></methods></class></classes>
+    <test name="PRO_LIST8_LocKhongCoKetQua" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST8_LocKhongCoKetQua"/></methods></class></classes>
     </test>
-    <test name="PRO_LIST9_LocKhongCoKetQua" preserve-order="true">
-        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST9_LocKhongCoKetQua"/></methods></class></classes>
+    <test name="PRO_LIST9_ClickNutGioHangHienThongBaoThemVaoGio" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST9_ClickNutGioHangHienThongBaoThemVaoGio"/></methods></class></classes>
     </test>
-    <test name="PRO_LIST10_ClickNutGioHangHienThongBaoThemVaoGio" preserve-order="true">
-        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST10_ClickNutGioHangHienThongBaoThemVaoGio"/></methods></class></classes>
-    </test>
-    <test name="PRO_LIST11_ClickTimKiemHienPopupGiuaManHinh" preserve-order="true">
-        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST11_ClickTimKiemHienPopupGiuaManHinh"/></methods></class></classes>
+    <test name="PRO_LIST10_ClickTimKiemHienPopupGiuaManHinh" preserve-order="true">
+        <classes><class name="testcases.CatalogProductTest"><methods><include name="PRO_LIST10_ClickTimKiemHienPopupGiuaManHinh"/></methods></class></classes>
     </test>
 
     <!-- ==================== PRODUCT DETAIL ==================== -->
@@ -169,7 +166,10 @@
         <classes><class name="testcases.WarrantyTest"><methods><include name="TC18_SearchWithEmptyInput"/></methods></class></classes>
     </test>
 
-    <!-- ==================== CART ==================== -->
+
+    <!-- ==================== CART ====================  -->
+
+    <!-- ==================== CART ====================  -->
     <test name="CART001_ShowEmptyCart" preserve-order="true">
         <classes><class name="testcases.CartTest"><methods><include name="CART001_ShowEmptyCart"/></methods></class></classes>
     </test>

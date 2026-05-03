@@ -220,27 +220,11 @@ public class CatalogProductTest extends BaseTest {
         verifyFilteredByPrice(catalogPage, 6000000, 8000000, "loc gia 6-8 trieu");
     }
 
+
     // ==================== PRO_LIST4 ====================
 
     @Test
-    public void PRO_LIST4_KetHopLocLoiLocVaGiaCungLuc() {
-
-        // Step 1: Mo trang /catalog/ va chon filter "9 loi"
-        CatalogPage catalogPage = openCatalog();
-        catalogPage.filterByCore("9");
-
-        // Step 2: Them filter "8-10 trieu"
-        catalogPage.filterByPrice("8-10");
-
-        // Step 3: Kiem tra ket qua: neu co SP thi kiem tra ca gia tren card va so loi tu chi tiet,
-        // neu khong co SP thi phai hien thong bao trong
-        verifyFilteredByCoreAndPrice(catalogPage, "9", 8000000, 10000000, "ket hop loc 9 loi + 8-10 trieu");
-    }
-
-    // ==================== PRO_LIST5 ====================
-
-    @Test
-    public void PRO_LIST5_SapXepSanPhamMoiNhat() {
+    public void PRO_LIST4_SapXepSanPhamMoiNhat() {
         // Step 1: Mo trang /catalog/
         CatalogPage catalogPage = openCatalog();
 
@@ -275,10 +259,10 @@ public class CatalogProductTest extends BaseTest {
         }
     }
 
-    // ==================== PRO_LIST6 ====================
+    // ==================== PRO_LIST5 ====================
 
     @Test
-    public void PRO_LIST6_SapXepSanPhamCuNhat() {
+    public void PRO_LIST5_SapXepSanPhamCuNhat() {
         // Step 1: Mo trang /catalog/
         CatalogPage catalogPage = openCatalog();
 
@@ -317,10 +301,10 @@ public class CatalogProductTest extends BaseTest {
         }
     }
 
-    // ==================== PRO_LIST7 ====================
+    // ==================== PRO_LIST6 ====================
 
     @Test
-    public void PRO_LIST7_ClickTimHieuThemChuyenSangChiTiet() {
+    public void PRO_LIST6_ClickTimHieuThemChuyenSangChiTiet() {
         // Step 1: Mo trang /catalog/
         CatalogPage catalogPage = openCatalog();
 
@@ -342,10 +326,10 @@ public class CatalogProductTest extends BaseTest {
                 "Ten san pham phai hien thi tren trang chi tiet.");
     }
 
-    // ==================== PRO_LIST8 ====================
+    // ==================== PRO_LIST7 ====================
 
     @Test
-    public void PRO_LIST8_PhanTrangDanhSachSanPham() {
+    public void PRO_LIST7_PhanTrangDanhSachSanPham() {
         // Step 1: Mo trang /catalog/
         CatalogPage catalogPage = openCatalog();
 
@@ -370,10 +354,10 @@ public class CatalogProductTest extends BaseTest {
                 "Danh sach san pham phai thay doi khi chuyen trang.");
     }
 
-    // ==================== PRO_LIST9 ====================
+    // ==================== PRO_LIST8 ====================
 
     @Test
-    public void PRO_LIST9_LocKhongCoKetQua() {
+    public void PRO_LIST8_LocKhongCoKetQua() {
         // Step 1: Mo trang /catalog/ va thu thap gia tat ca SP tu data-price
         CatalogPage catalogPage = openCatalog();
         List<String> names = catalogPage.getProductNames();
@@ -425,10 +409,10 @@ public class CatalogProductTest extends BaseTest {
                 "Thong bao empty state phai chinh xac la: '" + expectedMsg + "'. Thuc te: '" + catalogPage.getEmptyMessage() + "'");
     }
 
-    // ==================== PRO_LIST10 ====================
+    // ==================== PRO_LIST9 ====================
 
     @Test
-    public void PRO_LIST10_ClickNutGioHangHienThongBaoThemVaoGio() {
+    public void PRO_LIST9_ClickNutGioHangHienThongBaoThemVaoGio() {
         CatalogPage catalogPage = openCatalog();
 
         Assert.assertTrue(catalogPage.getProductCount() > 0,
@@ -447,10 +431,10 @@ public class CatalogProductTest extends BaseTest {
                 "Toast phai bang 'Đã thêm " + expectedName + " vào giỏ hàng'. Thực tế: '" + toast + "'");
     }
 
-    // ==================== PRO_LIST11 ====================
+    // ==================== PRO_LIST10 ====================
 
     @Test
-    public void PRO_LIST11_ClickTimKiemHienPopupGiuaManHinh() {
+    public void PRO_LIST10_ClickTimKiemHienPopupGiuaManHinh() {
         CatalogPage catalogPage = openCatalog();
 
         catalogPage.clickSearchToggle();

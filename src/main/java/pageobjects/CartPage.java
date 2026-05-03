@@ -59,7 +59,7 @@ public class CartPage extends GeneralPage {
 
     /** Mở trang giỏ hàng trực tiếp. */
     public void open() {
-        DriverManager.getDriver().get(Constant.BASE_URL + "cart/");
+        DriverManager.getDriver().get(Constant.BASE_URL + "/cart/");
     }
 
     /** Đợi giỏ hàng load xong. */
@@ -475,10 +475,8 @@ public class CartPage extends GeneralPage {
         return DriverManager.getDriver().getCurrentUrl();
     }
 
-
     /**
      * Kiểm tra giỏ hàng có sản phẩm với tên cho trước không.
-     * So sánh không phân biệt hoa thường, trim whitespace.
      */
     public boolean hasItemByName(String name) {
         List<WebElement> items = DriverManager.getDriver().findElements(rowCartItems);
@@ -492,8 +490,7 @@ public class CartPage extends GeneralPage {
     }
 
     /**
-     * Lấy số lượng của sản phẩm theo tên trong giỏ hàng.
-     * Trả về 0 nếu không tìm thấy.
+     * Lấy số lượng của sản phẩm theo tên. Trả về 0 nếu không tìm thấy.
      */
     public int getItemQuantityByName(String name) {
         List<WebElement> items = DriverManager.getDriver().findElements(rowCartItems);
@@ -514,8 +511,7 @@ public class CartPage extends GeneralPage {
     }
 
     /**
-     * Kiểm tra sản phẩm theo tên có đang được checked (checkbox được chọn) không.
-     * Trả về false nếu không tìm thấy sản phẩm.
+     * Kiểm tra sản phẩm theo tên có đang được checked không.
      */
     public boolean isItemCheckedByName(String name) {
         List<WebElement> items = DriverManager.getDriver().findElements(rowCartItems);
@@ -524,9 +520,7 @@ public class CartPage extends GeneralPage {
                 String itemName = item.findElement(By.cssSelector("h3")).getText().trim();
                 if (itemName.equalsIgnoreCase(name.trim())) {
                     List<WebElement> checkboxes = item.findElements(By.cssSelector("input.item-checkbox"));
-                    if (!checkboxes.isEmpty()) {
-                        return checkboxes.get(0).isSelected();
-                    }
+                    if (!checkboxes.isEmpty()) return checkboxes.get(0).isSelected();
                 }
             } catch (Exception ignored) {}
         }

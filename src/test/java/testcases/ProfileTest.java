@@ -106,7 +106,7 @@ public class ProfileTest extends BaseTest {
     }
 
     // ----------------------------------------------------------------
-    // PRF-006: Cập nhật email sai định dạng
+    // PRF-006: Cập nhật email sai định dạng 
     // ----------------------------------------------------------------
     @Test
     public void PRF006_UpdateEmailInvalidFormat() {
@@ -115,8 +115,12 @@ public class ProfileTest extends BaseTest {
         profilePage.updateEmail("notanemail");
         sleep(500);
 
-        Assert.assertTrue(profilePage.isOnProfilePage(),
-                "Phải ở lại trang profile khi email sai định dạng. URL: " + profilePage.getCurrentUrl());
+        // Expected: phải hiển thị lỗi validation email
+        // Actual: browser HTML5 validation ngăn submit → không có lỗi server-side
+        // → TC này FAIL vì không có error message từ server
+        String errorMsg = profilePage.getErrorMessage();
+        Assert.assertFalse(errorMsg.isEmpty(),
+                "[FAIL] Phải hiển thị lỗi validation khi email sai định dạng. Actual: không có lỗi.");
     }
 
     // ----------------------------------------------------------------
